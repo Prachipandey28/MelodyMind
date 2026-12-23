@@ -11,7 +11,7 @@
     <!-- FontAwesome 6 Free -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Styles -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ asset_v }}">
 </head>
 
 <body data-vibe="romantic" data-era-skin="default">
@@ -1143,6 +1143,6 @@
             songsByVibe: {{ songs_by_vibe|tojson }}
         };
     </script>
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}?v={{ asset_v }}"></script>
 </body>
 </html>

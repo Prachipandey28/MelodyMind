@@ -35,6 +35,19 @@ def save_letter_photo(file_storage, letter_id):
 app = Flask(__name__, static_folder='statics')
 app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024  # 10 MB max upload
 
+
+@app.context_processor
+def inject_asset_version():
+    """Bust browser/CDN caches automatically whenever statics/ files update."""
+    try:
+        mtimes = [
+            int(os.path.getmtime(os.path.join(BASE_DIR, 'statics', f)))
+            for f in ('style.css', 'script.js')
+        ]
+        return {'asset_v': max(mtimes)}
+    except OSError:
+        return {'asset_v': 1}
+
 with open(SONGS_PATH, 'r', encoding='utf-8') as file:
     SONGS_BY_VIBE = json.load(file)
 
