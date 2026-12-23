@@ -3,209 +3,1146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MelodyMind | AI Mood Music & Soundscapes</title>
-    <!-- Google Fonts -->
+    <title>Dhun — Don't just listen. Feel the music.</title>
+    <!-- Typography: Instrument Serif + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 Free -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Local CSS -->
+    <!-- Styles -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
-<body {% if mood %}data-mood="{{ mood }}"{% endif %}>
-    <!-- Dynamic Canvas Visualizer Background -->
-    <canvas id="visualizer-canvas"></canvas>
-
-    <div class="app-container">
-        <!-- Header -->
-        <header class="app-header">
-            <div class="logo">
-                <i class="fa-solid fa-compact-disc spin-slow"></i>
-                <h1>MelodyMind</h1>
-            </div>
-            <p class="subtitle">AI Mood Analysis & Procedural Soundscapes</p>
-        </header>
-
-        <!-- Mood Entry Form -->
-        <section class="card form-card">
-            <h2><i class="fa-regular fa-face-smile"></i> How is your day going?</h2>
-            <p class="card-desc">Type a sentence or a paragraph about your current state, feelings, or thoughts. Our AI will analyze your mood and curate the perfect experience.</p>
-            
-            <form method="POST" action="/">
-                <textarea
-                    name="mood_text"
-                    placeholder="E.g., I've had a busy and productive day, feeling full of energy and ready to create..."
-                    required
-                >{% if request.method == 'POST' %}{{ request.form['mood_text'] }}{% endif %}</textarea>
-                
-                <button type="submit" class="btn btn-primary">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze & Curate
-                </button>
-            </form>
-        </section>
-
-        <!-- Analysis & Results -->
-        {% if mood %}
-        <!-- Hidden Metadata to share Flask variables with JS -->
-        <div id="mood-metadata" data-mood="{{ mood }}" data-text="{% if request.method == 'POST' %}{{ request.form['mood_text'] }}{% endif %}"></div>
-
-        <section class="card result-card animated-fade-in">
-            <div class="mood-badge-container">
-                <span class="mood-label">Detected Mood:</span>
-                <span class="mood-badge mood-{{ mood }}">
-                    {% if mood == 'happy' %}<i class="fa-solid fa-face-laugh-beam"></i> Happy
-                    {% elif mood == 'sad' %}<i class="fa-solid fa-face-sad-tear"></i> Sad
-                    {% elif mood == 'motivated' %}<i class="fa-solid fa-fire"></i> Motivated
-                    {% elif mood == 'calm' %}<i class="fa-solid fa-wind"></i> Calm
-                    {% elif mood == 'energetic' %}<i class="fa-solid fa-bolt"></i> Energetic
-                    {% endif %}
-                </span>
-            </div>
-
-            <!-- Procedural Synth Interface -->
-            <div class="synth-player">
-                <div class="synth-info">
-                    <h3><i class="fa-solid fa-circle-waveform-lines"></i> AI Ambient Soundscape</h3>
-                    <p>Listen to a real-time synthesized audio environment procedurally generated to match your current state.</p>
-                </div>
-                
-                <div class="synth-controls">
-                    <button id="synth-play-btn" class="btn-play">
-                        <i class="fa-solid fa-play"></i> Play Soundscape
-                    </button>
-                    <div class="volume-control">
-                        <i class="fa-solid fa-volume-low"></i>
-                        <input type="range" id="synth-volume" min="0" max="1" step="0.05" value="0.5">
-                        <i class="fa-solid fa-volume-high"></i>
-                    </div>
-                </div>
-
-                <!-- Synth Settings Panel Accordion Toggle -->
-                <div class="synth-settings-toggle" id="synth-settings-toggle">
-                    <span><i class="fa-solid fa-sliders"></i> Customize Soundscape</span>
-                    <i class="fa-solid fa-chevron-down toggle-chevron"></i>
-                </div>
-
-                <!-- Advanced Synth Settings Panel -->
-                <div class="synth-settings-panel" id="synth-settings-panel">
-                    <div class="setting-item">
-                        <label for="synth-waveform"><i class="fa-solid fa-wave-square"></i> Waveform Timber</label>
-                        <select id="synth-waveform">
-                            <option value="sine" selected>Sine (Soft & Pure)</option>
-                            <option value="triangle">Triangle (Warm & Mellow)</option>
-                            <option value="sawtooth">Sawtooth (Bright & Edgy)</option>
-                            <option value="square">Square (Retro Chiptune)</option>
-                        </select>
-                    </div>
-                    <div class="setting-item">
-                        <label for="synth-bpm"><i class="fa-solid fa-gauge-high"></i> Tempo (BPM): <span id="bpm-val">120</span></label>
-                        <input type="range" id="synth-bpm" min="60" max="180" step="5" value="120">
-                    </div>
-                    <div class="setting-item">
-                        <label for="synth-cutoff"><i class="fa-solid fa-filter"></i> Filter Cutoff: <span id="cutoff-val">600</span> Hz</label>
-                        <input type="range" id="synth-cutoff" min="100" max="2500" step="50" value="600">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Guided Breathing Companion (Only visible/active for Calm or Sad moods) -->
-            {% if mood == 'calm' or mood == 'sad' %}
-            <div class="breathing-companion-panel">
-                <div class="breathing-info">
-                    <h3><i class="fa-solid fa-lungs"></i> Guided Breathing Exercise</h3>
-                    <p>Relax and follow the visual guide. Synchronize your breathing to find peace.</p>
-                </div>
-                <div class="breathing-display-container">
-                    <div id="breath-circle" class="breath-circle">
-                        <span id="breath-text">Inhale</span>
-                    </div>
-                </div>
-            </div>
-            {% endif %}
-
-            <!-- Recommended Playlist -->
-            <div class="playlist-section">
-                <h3><i class="fa-solid fa-music"></i> Recommended Playlist</h3>
-                <p class="section-desc">Handpicked tracks matching your mood. Search directly on your favorite music platform:</p>
-                
-                <div class="song-grid">
-                    {% for song in songs %}
-                    <div class="song-card">
-                        <div class="song-icon">
-                            <i class="fa-solid fa-music"></i>
-                        </div>
-                        <div class="song-info">
-                            <span class="song-title">{{ song }}</span>
-                        </div>
-                        <div class="song-links">
-                            <a href="https://open.spotify.com/search/{{ song|urlencode }}" target="_blank" title="Search on Spotify" class="music-link spotify">
-                                <i class="fa-brands fa-spotify"></i>
-                            </a>
-                            <a href="https://www.youtube.com/results?search_query={{ song|urlencode }}" target="_blank" title="Search on YouTube" class="music-link youtube">
-                                <i class="fa-brands fa-youtube"></i>
-                            </a>
-                            <a href="https://music.apple.com/us/search?term={{ song|urlencode }}" target="_blank" title="Search on Apple Music" class="music-link apple">
-                                <i class="fa-brands fa-apple"></i>
-                            </a>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </div>
-
-            <!-- Quote Block -->
-            <div class="quote-block">
-                <i class="fa-solid fa-quote-left quote-icon"></i>
-                <blockquote>{{ quote }}</blockquote>
-            </div>
-        </section>
-        {% endif %}
-
-        <!-- Mood Journal Timeline -->
-        <section class="card journal-card">
-            <div class="journal-header">
-                <h2><i class="fa-solid fa-book-open"></i> Your Mood Journal</h2>
-                <button id="clear-journal-btn" class="btn btn-secondary btn-sm">
-                    <i class="fa-solid fa-trash-can"></i> Clear Journal
-                </button>
-            </div>
-            <p class="card-desc">Tracks your analyzed moods locally in your browser to help you keep tabs on your emotional well-being over time.</p>
-            
-            <div id="journal-timeline" class="timeline">
-                <!-- Empty state shown via JS if no journal entries -->
-                <div class="empty-journal">
-                    <i class="fa-solid fa-feather-pointed"></i>
-                    <p>No journal entries yet. Try analyzing your mood above!</p>
-                </div>
-            </div>
-
-            <!-- Journal Analytics Panel -->
-            <div class="journal-analytics-panel">
-                <h3 class="analytics-header"><i class="fa-solid fa-chart-pie"></i> Mood Journal Statistics</h3>
-                <div class="analytics-layout">
-                    <div id="mood-stats-chart" class="stats-chart-grid">
-                        <!-- Stat bars will be dynamically rendered here via JS -->
-                    </div>
-                    <div class="insights-box">
-                        <div class="insights-header">
-                            <i class="fa-solid fa-circle-info insights-icon"></i>
-                            <span>Mood Insights</span>
-                        </div>
-                        <p id="mood-insights-text">Start analyzing your moods to generate statistics and mental health insights.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="app-footer">
-            <p>Made with <i class="fa-solid fa-heart beat-animation"></i> for MelodyMind &bull; Procedural audio synthesis powered by Web Audio API.</p>
-        </footer>
+<body data-vibe="romantic" data-era-skin="default">
+    <!-- Dynamic Mood & Era Atmosphere -->
+    <div class="stage-bg" aria-hidden="true">
+        <div class="stage-glow glow-a"></div>
+        <div class="stage-glow glow-b"></div>
+        <div class="stage-grain"></div>
     </div>
 
-    <!-- Local JS -->
+    <!-- Floating Glassmorphism Navbar -->
+    <header class="floating-nav-wrap">
+        <nav class="floating-nav" aria-label="Main navigation">
+            <button type="button" class="brand-btn" data-nav="discover" aria-label="Dhun home">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="brand-word">Dhun</span>
+            </button>
+
+            <div class="nav-menu">
+                <button type="button" class="nav-item active" data-nav="discover">Discover</button>
+                <button type="button" class="nav-item" data-nav="photo">Photo</button>
+                <button type="button" class="nav-item" data-nav="letter">Letter</button>
+                <button type="button" class="nav-item" data-nav="quiz">Quiz</button>
+                <button type="button" class="nav-item" data-nav="timeline">Time Machine</button>
+                <button type="button" class="nav-item" data-nav="library">Mehfil</button>
+                <button type="button" class="nav-item" data-nav="wrapped">Wrapped</button>
+                <button type="button" class="nav-item" data-nav="playlists">
+                    Playlists
+                    <span class="nav-dot-count" id="saved-count-badge">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <!-- =====================================================
+             VIEW 1: DISCOVER (Hero 3D Vinyl + AI Companion + Bento)
+             ===================================================== -->
+        <section id="view-discover" class="view-section active" aria-label="Discover Hindi music">
+            <div class="coverflow-hero">
+                <div class="cf-glow-backdrop" id="cf-glow-backdrop" aria-hidden="true"></div>
+
+                <div class="cf-header">
+                    <h1 class="cf-title">Don't just listen. <em>Feel the music.</em></h1>
+                    <p class="cf-sub">Bollywood love songs, 90s nostalgia &amp; late-night melodies</p>
+                </div>
+
+                <!-- 3D Fanned Cover-Flow Carousel (Pinterest-inspired) -->
+                <div class="coverflow-stage" id="coverflow-stage" aria-label="Featured Hindi Bollywood Cover Flow">
+                    <button type="button" class="cf-nav-btn cf-prev" id="cf-prev-btn" aria-label="Previous song">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <div class="cf-track" id="cf-track">
+                        {% for song in [songs_by_vibe['romantic'][11], songs_by_vibe['romantic'][1], songs_by_vibe['romantic'][0], songs_by_vibe['romantic'][3], songs_by_vibe['romantic'][18]] %}
+                        <button
+                            type="button"
+                            class="cf-card"
+                            data-cf-idx="{{ loop.index0 }}"
+                            data-title="{{ song.title }}"
+                            data-artist="{{ song.artist }}"
+                            data-movie="{{ song.movie }}"
+                            data-year="{{ song.year }}"
+                            data-tag="{{ song.tag }}"
+                            data-c1="{{ song.gradient[0] }}"
+                            data-c2="{{ song.gradient[1] }}"
+                            style="--c1: {{ song.gradient[0] }}; --c2: {{ song.gradient[1] }};"
+                        >
+                            <img class="cf-img hidden" alt="">
+                            <div class="cf-card-shade" aria-hidden="true"></div>
+                            <span class="cf-card-year">{{ song.year }}</span>
+                            <div class="cf-card-info">
+                                <span class="cf-card-title">{{ song.title }}</span>
+                                <span class="cf-card-artist">{{ song.artist.split(',')[0] }}</span>
+                            </div>
+                        </button>
+                        {% endfor %}
+                    </div>
+
+                    <button type="button" class="cf-nav-btn cf-next" id="cf-next-btn" aria-label="Next song">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Sleek Frosted Mini Player Dock below Cover Flow -->
+                <div class="cf-dock" id="cf-dock">
+                    <div class="cf-dock-meta">
+                        <strong id="cf-active-title">Tum Hi Ho</strong>
+                        <span id="cf-active-artist">Arijit Singh &middot; Aashiqui 2</span>
+                    </div>
+                    <div class="cf-dock-wave" aria-hidden="true" id="cf-dock-wave">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="cf-dock-actions">
+                        <button type="button" class="cf-play-pill" id="cf-play-btn" aria-label="Play centered song">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Play</span>
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="hero-start-quiz">
+                            <span>6-Q Quiz</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Compact AI Companion + Voice Bar -->
+                <div class="cf-companion-wrap">
+                    <form class="companion-bar" id="companion-form">
+                        <i class="fa-solid fa-wand-magic-sparkles companion-icon" aria-hidden="true"></i>
+                        <input
+                            type="text"
+                            id="companion-input"
+                            placeholder='Ask Dhun: "Aaj baarish mein peaceful songs sunao"'
+                            aria-label="Describe the songs you want"
+                            autocomplete="off"
+                        >
+                        <button type="button" class="mic-btn" data-nav="photo" title="Photo to Playlist" aria-label="Upload a photo to match songs">
+                            <i class="fa-solid fa-camera"></i>
+                        </button>
+                        <button type="button" class="mic-btn" id="voice-mic-btn" title="Voice search" aria-label="Speak your mood">
+                            <i class="fa-solid fa-microphone"></i>
+                        </button>
+                        <button type="submit" class="companion-submit" aria-label="Get AI playlist">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                    <p class="voice-status hidden" id="voice-status"></p>
+                    <div class="quick-prompts">
+                        <button type="button" class="prompt-link" data-ai-query="90s romantic Hindi love songs">90s Romance</button>
+                        <button type="button" class="prompt-link" data-ai-query="Aaj baarish ho rahi hai peaceful sukoon songs">Rainy Sukoon</button>
+                        <button type="button" class="prompt-link" data-ai-query="Late night heartbreak soulful ballads">Late Night Soul</button>
+                        <button type="button" class="prompt-link" data-ai-query="Gym workout motivation high josh songs">Workout Josh</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Editorial Circular Artists Spotlight (Pinterest-inspired) -->
+            <section class="content-block artists-block">
+                <div class="artists-head">
+                    <span class="kicker">Signature Voices</span>
+                    <h2 class="artists-title">ARTISTS</h2>
+                </div>
+
+                {% set featured_artists = [
+                    {"name": "Lata Mangeshkar", "initials": "LM", "tag": "Immortal Classic", "seed_title": "Lag Ja Gale", "seed_movie": "Woh Kaun Thi?", "year": 1964, "c1": "#3c1f30", "c2": "#b56a8c"},
+                    {"name": "Kishore Kumar", "initials": "KR", "tag": "Golden Era Legend", "seed_title": "Pal Pal Dil Ke Paas", "seed_movie": "Blackmail", "year": 1973, "c1": "#4a3312", "c2": "#d9a441"},
+                    {"name": "KK", "initials": "KK", "tag": "2000s Heartbeat", "seed_title": "Khuda Jaane", "seed_movie": "Bachna Ae Haseeno", "year": 2008, "c1": "#1c2d4a", "c2": "#6596d9"},
+                    {"name": "Arijit Singh", "initials": "AS", "tag": "Modern Soul Icon", "seed_title": "Tum Hi Ho", "seed_movie": "Aashiqui 2", "year": 2013, "c1": "#5a1d2e", "c2": "#df6f87"},
+                    {"name": "Shreya Ghoshal", "initials": "SG", "tag": "Pure Melody", "seed_title": "Saibo", "seed_movie": "Shor in the City", "year": 2011, "c1": "#4c2142", "c2": "#cf74b0"},
+                    {"name": "Mohit Chauhan", "initials": "MC", "tag": "Warm Acoustic", "seed_title": "Tum Se Hi", "seed_movie": "Jab We Met", "year": 2007, "c1": "#3b2316", "c2": "#cf8348"},
+                    {"name": "Atif Aslam", "initials": "AA", "tag": "Velvet Pop", "seed_title": "Tera Hone Laga Hoon", "seed_movie": "Ajab Prem Ki Ghazab Kahani", "year": 2009, "c1": "#19303b", "c2": "#5ea8bf"}
+                ] %}
+
+                <div class="artists-stage" id="artists-stage" role="list" aria-label="Featured Bollywood singers">
+                    {% for artist in featured_artists %}
+                    {% set dist = (loop.index0 - 3)|abs %}
+                    <button
+                        type="button"
+                        class="artist-node{% if loop.index0 == 3 %} is-active{% endif %} dist-{{ dist }}"
+                        data-artist-idx="{{ loop.index0 }}"
+                        data-artist-filter="{{ artist.name }}"
+                        data-artist-tag="{{ artist.tag }}"
+                        data-seed-title="{{ artist.seed_title }}"
+                        data-seed-movie="{{ artist.seed_movie }}"
+                        data-seed-year="{{ artist.year }}"
+                        data-ac1="{{ artist.c1 }}"
+                        data-ac2="{{ artist.c2 }}"
+                        style="--ac1: {{ artist.c1 }}; --ac2: {{ artist.c2 }};"
+                        role="listitem"
+                        aria-label="{{ artist.name }}"
+                    >
+                        <span class="artist-portrait">
+                            <span class="artist-fallback">{{ artist.initials }}</span>
+                            <img class="artist-photo hidden" alt="{{ artist.name }} — {{ artist.seed_title }}">
+                        </span>
+                    </button>
+                    {% endfor %}
+                </div>
+
+                <div class="artist-spotlight-bar" id="artist-spotlight-bar">
+                    <div class="asb-info">
+                        <span class="asb-tag" id="asb-tag">Modern Soul Icon</span>
+                        <h3 id="asb-name">Arijit Singh</h3>
+                        <p id="asb-seed">Signature pick: <strong>Tum Hi Ho</strong></p>
+                    </div>
+                    <div class="asb-actions">
+                        <button type="button" class="btn btn-primary btn-sm" id="asb-play-btn">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Play Hit</span>
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="asb-open-btn">
+                            <span>Open in Mehfil</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Instant Artist Songs Panel (opens immediately on single click!) -->
+                <div class="artist-songs-drawer hidden" id="artist-songs-drawer">
+                    <div class="asd-head">
+                        <div>
+                            <span class="kicker" id="asd-kicker">All Songs</span>
+                            <h3 id="asd-title">KK — Collection</h3>
+                        </div>
+                        <div class="asd-controls">
+                            <div class="asd-vibe-chips" id="asd-vibe-chips"></div>
+                            <button type="button" class="minimal-btn subtle" id="asd-close-btn" aria-label="Close artist songs">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="asd-song-list" class="track-list pill-playlist"></div>
+                </div>
+            </section>
+
+            <!-- Signature Experience Portals -->
+            <section class="content-block portals-block">
+                <div class="block-head">
+                    <div>
+                        <span class="kicker">Explore Dhun</span>
+                        <h2>Crafted experiences</h2>
+                    </div>
+                </div>
+
+                <div class="portals-grid">
+                    <button type="button" class="portal-card portal-photo" data-nav="photo">
+                        <div class="portal-bg-glow" aria-hidden="true"></div>
+                        <div class="portal-visual" aria-hidden="true">
+                            <div class="pv-frame">
+                                <i class="fa-solid fa-camera"></i>
+                                <span class="pv-dots"><i></i><i></i><i></i><i></i></span>
+                            </div>
+                        </div>
+                        <div class="portal-copy">
+                            <span class="portal-tag">Visual AI</span>
+                            <h3>Photo to Playlist</h3>
+                            <p>Upload any memory — win, dosti, papa, or love — get the exact Hindi soundtrack.</p>
+                        </div>
+                        <span class="portal-go"><i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+
+                    <button type="button" class="portal-card portal-letter" data-nav="letter">
+                        <div class="portal-bg-glow" aria-hidden="true"></div>
+                        <div class="portal-visual" aria-hidden="true">
+                            <div class="pv-envelope">
+                                <span class="pv-seal"><i class="fa-solid fa-heart"></i></span>
+                            </div>
+                        </div>
+                        <div class="portal-copy">
+                            <span class="portal-tag">Shareable Link</span>
+                            <h3>Musical Love Letter</h3>
+                            <p>Seal a heartfelt note with 6 Hindi songs inside a private wax-stamped link.</p>
+                        </div>
+                        <span class="portal-go"><i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+
+                    <button type="button" class="portal-card portal-time" data-nav="timeline">
+                        <div class="portal-bg-glow" aria-hidden="true"></div>
+                        <div class="portal-visual" aria-hidden="true">
+                            <div class="pv-vinyl"><span>90s</span></div>
+                        </div>
+                        <div class="portal-copy">
+                            <span class="portal-tag">1960s &ndash; 2020s</span>
+                            <h3>Bollywood Time Machine</h3>
+                            <p>Jump across decades as the whole app shifts from golden vinyl to modern studio.</p>
+                        </div>
+                        <span class="portal-go"><i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Personalized AI Recommendations Feed -->
+            <section class="content-block">
+                <div class="block-head">
+                    <div>
+                        <span class="kicker" id="foryou-kicker">Recommended For You</span>
+                        <h2 id="foryou-heading">Because you love Hindi melodies</h2>
+                    </div>
+                    <button type="button" class="text-link" id="refresh-foryou-btn">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>Refresh picks</span>
+                    </button>
+                </div>
+
+                <div class="foryou-grid" id="foryou-grid">
+                    <!-- Populated via /api/for-you (User-Profile Centroid Cosine Similarity) -->
+                </div>
+            </section>
+        </section>
+
+        <!-- =====================================================
+             VIEW: PHOTO TO PLAYLIST (Glowing Glass Memory Deck)
+             ===================================================== -->
+        <section id="view-photo" class="view-section" aria-label="Photo to Playlist studio">
+            <div class="section-intro photo-intro">
+                <div>
+                    <span class="kicker">Memory &rarr; Soundtrack</span>
+                    <h1>Photo to Playlist</h1>
+                    <p>Upload a photo and tell us who or what the moment is &mdash; we'll pair it with the Hindi song that actually belongs to it.</p>
+                </div>
+            </div>
+
+            <div class="polaroid-studio-grid dream-photo-grid">
+                <div class="dream-aurora-bg" id="dream-aurora-bg" aria-hidden="true"></div>
+
+                <!-- Left: Glowing Dreamscape Glass Frame + Caption Underneath -->
+                <div class="polaroid-column">
+                    <div class="polaroid-frame glass-memory-card" id="polaroid-frame">
+                        <div class="gm-topbar" aria-hidden="true">
+                            <span><i class="fa-solid fa-wand-magic-sparkles"></i> MEMORY FRAME</span>
+                            <span id="gm-status-label">Ready</span>
+                        </div>
+                        <label class="photo-dropzone polaroid-window" id="photo-dropzone" for="photo-file-input">
+                            <input type="file" id="photo-file-input" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden>
+                            <img id="photo-preview-img" class="photo-preview-img hidden" alt="Uploaded memory preview">
+                            <div class="dropzone-placeholder" id="dropzone-placeholder">
+                                <span class="dropzone-icon"><i class="fa-solid fa-camera"></i></span>
+                                <strong>Upload a photo</strong>
+                                <span>Drop here or click &middot; JPG, PNG, WEBP</span>
+                            </div>
+                            <span class="photo-replace-badge hidden" id="photo-replace-badge">
+                                <i class="fa-solid fa-rotate"></i> Change
+                            </span>
+                        </label>
+
+                        <div class="polaroid-caption-area">
+                            <label class="polaroid-prompt" for="photo-caption-input">
+                                Who or what is in this photo?
+                            </label>
+                            <input
+                                type="text"
+                                id="photo-caption-input"
+                                placeholder='e.g., "Hackathon win with friends" or "Ye mere papa hain"'
+                                aria-label="Tell us who or what is in this photo"
+                                autocomplete="off"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="context-picker-block">
+                        <div class="context-picker-head">
+                            <span>Moment / Relation</span>
+                            <select id="photo-era-select" aria-label="Preferred Bollywood era">
+                                <option value="mixed">All Eras</option>
+                                <option value="modern">Modern (2010s–Now)</option>
+                                <option value="classic">90s &amp; 2000s</option>
+                                <option value="evergreen">Evergreen Oldies</option>
+                            </select>
+                        </div>
+                        <div class="context-chips" id="photo-context-chips" role="group" aria-label="Select who or what is in the photo">
+                            <button type="button" class="ctx-chip" data-context="victory"><i class="fa-solid fa-trophy"></i> Win / Award</button>
+                            <button type="button" class="ctx-chip" data-context="friendship"><i class="fa-solid fa-users"></i> Friends / Workshop</button>
+                            <button type="button" class="ctx-chip" data-context="papa"><i class="fa-solid fa-user-tie"></i> Papa</button>
+                            <button type="button" class="ctx-chip" data-context="maa"><i class="fa-solid fa-heart"></i> Maa</button>
+                            <button type="button" class="ctx-chip" data-context="sibling"><i class="fa-solid fa-children"></i> Bhai / Behen</button>
+                            <button type="button" class="ctx-chip" data-context="family"><i class="fa-solid fa-house-chimney-window"></i> Family</button>
+                            <button type="button" class="ctx-chip" data-context="romantic"><i class="fa-solid fa-heart-pulse"></i> Love / Partner</button>
+                            <button type="button" class="ctx-chip" data-context="party"><i class="fa-solid fa-bolt"></i> Party</button>
+                            <button type="button" class="ctx-chip" data-context="sukoon"><i class="fa-solid fa-leaf"></i> Peaceful / Solo</button>
+                            <button type="button" class="ctx-chip" data-context="josh"><i class="fa-solid fa-fire-flame-curved"></i> Workout / Focus</button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary photo-submit-btn" id="analyze-photo-btn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Match Songs to This Photo</span>
+                    </button>
+                    <p class="photo-error hidden" id="photo-error"></p>
+                </div>
+
+                <!-- Right: Backlit "Midnight Echoes" Soundtrack Glass Card -->
+                <div class="photo-analysis-card midnight-deck" id="photo-analysis-card">
+                    <div class="photo-empty-analysis" id="photo-empty-analysis">
+                        <div class="empty-orbit" aria-hidden="true"><i class="fa-solid fa-compact-disc"></i></div>
+                        <h3>Your memory soundtrack</h3>
+                        <p>Upload any photo and add a quick line like <em>&ldquo;hackathon jeeta&rdquo;</em>, <em>&ldquo;ye mere papa hain&rdquo;</em>, or <em>&ldquo;workshop with friends&rdquo;</em> &mdash; we'll match songs that fit the real story.</p>
+                    </div>
+
+                    <div class="photo-loading hidden" id="photo-loading">
+                        <div class="eq-loader" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                        <h3>Reading the moment&hellip;</h3>
+                        <p>Matching your story, colours &amp; lighting to {{ total_songs }} Hindi songs.</p>
+                    </div>
+
+                    <div class="photo-dna hidden" id="photo-dna">
+                        <div class="dna-head">
+                            <div>
+                                <span class="kicker" id="dna-vibe-label">Matched Vibe</span>
+                                <h2 id="dna-scene-title">Winning &amp; Achievement</h2>
+                            </div>
+                            <span class="dna-confidence" id="dna-confidence">95% Match</span>
+                        </div>
+
+                        <p class="dna-reason" id="dna-reason"></p>
+
+                        <div class="dna-top-pick dna-vinyl-pick" id="dna-top-pick"></div>
+
+                        <div class="palette-strip-wrap">
+                            <span class="dna-sub-label">Extracted Colour Tone</span>
+                            <div class="palette-bar" id="dna-palette-bar"></div>
+                            <div class="palette-swatches" id="dna-palette-swatches"></div>
+                        </div>
+
+                        <div class="atmosphere-grid" id="dna-atmosphere"></div>
+
+                        <div class="dna-actions">
+                            <button type="button" class="btn btn-primary btn-sm" id="photo-play-top-btn">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Play #1 Match</span>
+                            </button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="download-polaroid-btn">
+                                <i class="fa-solid fa-image"></i>
+                                <span>Download Polaroid Card</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="photo-playlist-section hidden" id="photo-playlist-section">
+                <div class="block-head">
+                    <div>
+                        <span class="kicker" id="photo-playlist-kicker">Matched to your photo</span>
+                        <h2 id="photo-playlist-title">Matched Song List</h2>
+                    </div>
+                    <div class="polaroid-head-tools">
+                        <span class="timeline-count" id="photo-track-count">9 songs</span>
+                    </div>
+                </div>
+
+                <!-- Clean Compact Song List -->
+                <div id="photo-song-list" class="track-list pill-playlist"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW: MUSICAL LOVE LETTER STUDIO
+             ===================================================== -->
+        <section id="view-letter" class="view-section" aria-label="Musical Love Letter composer">
+            <div class="section-intro">
+                <div>
+                    <span class="kicker">Shareable Dedication</span>
+                    <h1>Musical Love Letter</h1>
+                    <p>Write a message for someone special, pair it with Hindi songs, and share a private sealed link.</p>
+                </div>
+            </div>
+
+            <div class="letter-studio-grid">
+                <!-- Composer Form -->
+                <form class="letter-composer-card" id="letter-form">
+                    <div class="form-row-2">
+                        <div class="field-group">
+                            <label for="letter-to">To (Special Person)</label>
+                            <input type="text" id="letter-to" placeholder="e.g., Ananya, Papa, Rohit" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="letter-from">From</label>
+                            <input type="text" id="letter-from" placeholder="Your name">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="label-row">
+                            <label>Occasion / Bond</label>
+                            <select id="letter-era" aria-label="Preferred Bollywood era">
+                                <option value="mixed">All Eras</option>
+                                <option value="modern">Modern (2010s–Now)</option>
+                                <option value="classic">90s &amp; 2000s</option>
+                                <option value="evergreen">Evergreen Oldies</option>
+                            </select>
+                        </div>
+                        <div class="occasion-chips" id="letter-occasion-chips">
+                            {% for key, occ in letter_occasions.items() %}
+                            <button type="button" class="ctx-chip{% if key == 'romance' %} active{% endif %}" data-occasion="{{ key }}">
+                                {{ occ.label }}
+                            </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="label-row">
+                            <label for="letter-message">Your Message</label>
+                            <button type="button" class="draft-btn" id="auto-draft-btn">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-write
+                            </button>
+                        </div>
+                        <textarea
+                            id="letter-message"
+                            rows="6"
+                            placeholder="Write from the heart — or click Auto-write to draft a tender letter..."
+                        ></textarea>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="label-row">
+                            <label for="letter-photo-input">Memory Photo (Optional)</label>
+                            <button type="button" class="draft-btn hidden" id="remove-letter-photo-btn">Remove</button>
+                        </div>
+                        <label class="letter-photo-picker" for="letter-photo-input">
+                            <input type="file" id="letter-photo-input" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden>
+                            <i class="fa-solid fa-camera"></i>
+                            <span id="letter-photo-label">Attach a photo with this person</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="seal-letter-btn" style="width:100%;">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        <span>Seal &amp; Create Shareable Link</span>
+                    </button>
+                    <p class="photo-error hidden" id="letter-error"></p>
+                </form>
+
+                <!-- Live Wax-Seal Preview & Generated Link -->
+                <div class="letter-preview-col">
+                    <div class="live-envelope-preview" id="live-envelope-preview">
+                        <div class="lep-top">
+                            <span class="kicker" id="lep-occasion">Love &amp; Romance</span>
+                            <span class="lep-seal" id="lep-seal">Y</span>
+                        </div>
+                        <h2 class="lep-to">For <em id="lep-to-name">Someone Special</em></h2>
+                        <div class="lep-photo-wrap hidden" id="lep-photo-wrap">
+                            <img id="lep-photo-img" alt="Attached letter photo">
+                        </div>
+                        <p class="lep-body" id="lep-message-preview">Write a message on the left or click Auto-write to see your letter come alive here&hellip;</p>
+                        <div class="lep-from">&mdash; <span id="lep-from-name">You</span></div>
+                    </div>
+
+                    <div class="share-link-box hidden" id="letter-result-box">
+                        <span class="kicker"><i class="fa-solid fa-check"></i> Your unique link is ready</span>
+                        <div class="link-copy-row">
+                            <input type="text" id="generated-letter-url" readonly aria-label="Shareable letter URL">
+                            <button type="button" class="btn btn-primary btn-sm" id="copy-letter-url-btn">Copy</button>
+                        </div>
+                        <div class="share-btn-row">
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" id="open-letter-link-btn">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Sealed Letter
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" id="wa-letter-link-btn">
+                                <i class="fa-brands fa-whatsapp"></i> Share on WhatsApp
+                            </a>
+                        </div>
+                        <div class="letter-preview-songs" id="letter-created-songs"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="saved-letters-block">
+                <div class="block-head">
+                    <div>
+                        <span class="kicker">Archive</span>
+                        <h2>Letters you've sealed</h2>
+                    </div>
+                </div>
+                <div class="letters-grid" id="saved-letters-grid"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 2: VIBE CHECK QUIZ (Interactive Vinyl Mood Studio)
+             ===================================================== -->
+        <section id="view-quiz" class="view-section" aria-label="Vibe check quiz and recommendations">
+            <div id="quiz-stage" class="quiz-shell quiz-studio-shell">
+                <div class="quiz-aurora-orb orb-q1" id="quiz-orb-1" aria-hidden="true"></div>
+                <div class="quiz-aurora-orb orb-q2" id="quiz-orb-2" aria-hidden="true"></div>
+
+                <div class="quiz-studio-topbar">
+                    <button type="button" class="minimal-btn" id="quiz-back-btn">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back</span>
+                    </button>
+                    <div class="quiz-dots" id="quiz-dots" aria-hidden="true">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="quiz-top-right">
+                        <span class="quiz-step-label" id="quiz-step-label">01 / 07</span>
+                        <button type="button" class="minimal-btn subtle" id="quiz-reset-btn">Reset</button>
+                    </div>
+                </div>
+
+                <div class="step-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="14" id="quiz-progress-track">
+                    <div class="step-progress-bar" id="quiz-progress-fill" style="width: 14%;"></div>
+                </div>
+
+                <div class="quiz-studio-grid">
+                    <!-- Left: Expressive Question & Vibrant Option Deck -->
+                    <div id="quiz-card" class="quiz-card quiz-deck-panel"></div>
+
+                    <!-- Right: Live Tuning Vinyl & Vibe Ticket Console -->
+                    <aside class="quiz-live-console" id="quiz-live-console" aria-label="Live mood preview">
+                        <div class="qlc-vinyl-wrap">
+                            <div class="qlc-glow" id="qlc-glow" aria-hidden="true"></div>
+                            <div class="qlc-vinyl" id="qlc-vinyl">
+                                <div class="qlc-grooves"></div>
+                                <div class="qlc-gloss"></div>
+                                <div class="qlc-label" id="qlc-label">
+                                    <i class="fa-solid fa-heart" id="qlc-icon"></i>
+                                    <span id="qlc-vibe-short">TUNING</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="qlc-status">
+                            <div class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+                            <span id="qlc-headline">Listening to your vibe&hellip;</span>
+                        </div>
+
+                        <div class="qlc-ticket" id="qlc-ticket">
+                            <div class="ticket-head">
+                                <span>DHUN &middot; VIBE TICKET</span>
+                                <span id="ticket-progress">0/6</span>
+                            </div>
+                            <div class="ticket-rows" id="ticket-rows">
+                                <div class="ticket-empty">Pick your first feeling to begin tuning your Hindi soundtrack.</div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <div id="quiz-loading" class="loading-stage hidden" aria-live="polite">
+                <div class="eq-loader" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                <h2>Curating your Hindi playlist&hellip;</h2>
+                <p>Running TF-IDF similarity matching across {{ total_songs }} songs.</p>
+            </div>
+
+            <div id="result-stage" class="result-stage hidden" aria-live="polite">
+                <div class="result-bar">
+                    <button type="button" class="minimal-btn" id="retake-quiz-btn">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>New Vibe Check</span>
+                    </button>
+                    <div class="result-bar-actions">
+                        <button type="button" class="btn btn-ghost btn-sm" id="share-vibe-btn">
+                            <i class="fa-solid fa-share-nodes"></i>
+                            <span>Share Your Vibe</span>
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="shuffle-mix-btn">
+                            <i class="fa-solid fa-shuffle"></i>
+                            <span>Shuffle</span>
+                        </button>
+                    </div>
+                </div>
+
+                <article class="featured-hero" id="featured-song-card"></article>
+
+                <div class="result-details-grid">
+                    <div class="detail-panel quote-panel">
+                        <span class="kicker" id="result-engine-label">TF-IDF + Cosine Similarity</span>
+                        <blockquote id="result-quote"></blockquote>
+                        <p id="result-summary" class="detail-summary"></p>
+                    </div>
+                    <div class="detail-panel">
+                        <span class="kicker">Match Profile</span>
+                        <div id="result-breakdown" class="breakdown-bars"></div>
+                    </div>
+                </div>
+
+                <div class="playlist-block">
+                    <div class="block-head">
+                        <div>
+                            <span class="kicker" id="result-era-eyebrow">Playlist</span>
+                            <h2 id="result-playlist-title">Curated for you</h2>
+                        </div>
+                        <div class="era-underline-tabs" id="result-era-filters" role="group" aria-label="Filter playlist by era">
+                            <button type="button" class="era-tab active" data-result-era="mixed">All</button>
+                            <button type="button" class="era-tab" data-result-era="modern">Modern</button>
+                            <button type="button" class="era-tab" data-result-era="classic">90s–2000s</button>
+                            <button type="button" class="era-tab" data-result-era="evergreen">Evergreen</button>
+                        </div>
+                    </div>
+                    <div id="result-song-list" class="track-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 3: BOLLYWOOD TIME MACHINE (Vintage Vinyl Spread)
+             ===================================================== -->
+        <section id="view-timeline" class="view-section" aria-label="Bollywood Time Machine">
+            <div class="tm-spread" id="tm-spread">
+                <!-- Left: Vinyl Crate & Era Poster -->
+                <aside class="tm-poster-col">
+                    <div class="tm-poster-card">
+                        <div class="tm-vinyl-peek" aria-hidden="true">
+                            <div class="tm-vinyl-grooves"></div>
+                            <div class="tm-vinyl-label" id="tm-vinyl-label">1990s</div>
+                        </div>
+                        <div class="tm-poster-body">
+                            <span class="kicker" id="timeline-decade-kicker">1990s</span>
+                            <h1 id="timeline-decade-title">Cassette Magic</h1>
+                            <p id="timeline-decade-desc">Kumar Sanu, Udit, DDLJ &amp; pure nostalgia</p>
+                            <span class="timeline-count" id="timeline-song-count">0 tracks</span>
+                        </div>
+                    </div>
+
+                    <!-- Stacked Crate Decade Selector (Pinterest-inspired) -->
+                    <div class="decade-crate" id="decade-rail" role="tablist" aria-label="Select Bollywood decade">
+                        {% for dec in decade_meta %}
+                        <button
+                            type="button"
+                            class="decade-btn crate-sleeve{% if dec.id == '1990s' %} active{% endif %}"
+                            data-decade="{{ dec.id }}"
+                            data-skin="{{ dec.theme }}"
+                        >
+                            <span class="decade-num">{{ dec.label }}</span>
+                            <span class="decade-title">{{ dec.title }}</span>
+                            <i class="fa-solid fa-arrow-right crate-arrow" aria-hidden="true"></i>
+                        </button>
+                        {% endfor %}
+                    </div>
+                </aside>
+
+                <!-- Right: Editorial "MY PLAYLIST!" Rounded Burgundy Strip List -->
+                <div class="tm-playlist-col">
+                    <div class="tm-playlist-head">
+                        <span class="kicker">ERA ARCHIVE</span>
+                        <h2 class="tm-playlist-title">DECADE <em>PLAYLIST!</em></h2>
+                    </div>
+                    <div id="timeline-song-list" class="track-list tm-pill-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 4: MEHFIL — Royal Hindi Music Collection (150 Songs)
+             ===================================================== -->
+        <section id="view-library" class="view-section" aria-label="Mehfil — 150 Hindi songs">
+            <!-- Dynamic Mood Hero Banner with Fanned Album Trio -->
+            <div class="mehfil-hero" id="mehfil-hero">
+                <div class="mh-glow" aria-hidden="true"></div>
+                <div class="mh-copy">
+                    <span class="kicker">Mehfil &middot; <span id="total-song-count">{{ total_songs }}</span> Hindi Songs</span>
+                    <h1 id="mh-title">Romantic &amp; Love</h1>
+                    <p id="mh-subtitle">Soft duets, modern romance, and timeless love.</p>
+                    <div class="mh-actions">
+                        <button type="button" class="btn btn-primary btn-sm" id="mh-play-all-btn">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Play All</span>
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="mh-shuffle-btn">
+                            <i class="fa-solid fa-shuffle"></i>
+                            <span>Shuffle</span>
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="open-add-song-btn">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add Song</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="mh-fan" id="mh-fan" aria-hidden="true"></div>
+            </div>
+
+            <!-- Sleek Mood Filter Rail -->
+            <div class="mehfil-mood-rail" id="library-vibe-tabs" role="tablist" aria-label="Mood collections">
+                <button type="button" class="mh-mood-pill" data-lib-vibe="all" style="--tab-accent: #dfc084;" role="tab">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>All</span>
+                    <small>{{ total_songs }}</small>
+                </button>
+                {% for key, meta in vibe_meta.items() %}
+                <button type="button" class="mh-mood-pill{% if key == 'romantic' %} active{% endif %}" data-lib-vibe="{{ key }}" style="--tab-accent: {{ meta.accent }};" role="tab">
+                    <i class="fa-solid {{ meta.icon }}"></i>
+                    <span>{{ meta.short }}</span>
+                    <small>{{ songs_by_vibe[key]|length }}</small>
+                </button>
+                {% endfor %}
+            </div>
+
+            <!-- Unified Search + Era + Grid/List Toggle Toolbar -->
+            <div class="mehfil-toolbar">
+                <div class="search-field mehfil-search">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="text" id="library-search" placeholder="Search song, singer, movie, or mood..." aria-label="Search Hindi songs">
+                </div>
+
+                <div class="mh-tool-right">
+                    <div class="era-underline-tabs" id="library-era-filters" role="group" aria-label="Filter by era">
+                        <button type="button" class="era-tab active" data-lib-era="all">All</button>
+                        <button type="button" class="era-tab" data-lib-era="modern">Modern</button>
+                        <button type="button" class="era-tab" data-lib-era="classic">90s–2000s</button>
+                        <button type="button" class="era-tab" data-lib-era="evergreen">Evergreen</button>
+                    </div>
+                    <div class="view-mode-switch" role="group" aria-label="Mehfil view mode">
+                        <button type="button" class="vm-btn active" id="mh-grid-btn" title="Album Grid">
+                            <i class="fa-solid fa-border-all"></i>
+                        </button>
+                        <button type="button" class="vm-btn" id="mh-list-btn" title="List View">
+                            <i class="fa-solid fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Album Cover Grid (Default!) -->
+            <div id="mehfil-album-grid" class="mehfil-album-grid"></div>
+
+            <!-- Optional Pill Strip List -->
+            <div id="library-song-list" class="track-list pill-playlist hidden"></div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 5: DHUN WRAPPED (Spotify-Wrapped Poster Dashboard)
+             ===================================================== -->
+        <section id="view-wrapped" class="view-section" aria-label="Dhun Wrapped analytics">
+            <!-- Bold Editorial Poster Hero -->
+            <div class="wrapped-hero" id="wrapped-hero">
+                <div class="wh-orb wh-orb-1" aria-hidden="true"></div>
+                <div class="wh-orb wh-orb-2" aria-hidden="true"></div>
+                <div class="wh-bg-year" aria-hidden="true">2026</div>
+
+                <div class="wh-content">
+                    <div class="wh-badge-row">
+                        <span class="wh-pill">DHUN &middot; WRAPPED 2026</span>
+                        <span class="wh-persona-pill" id="wrapped-persona-pill">Midnight Romantic</span>
+                    </div>
+                    <h1 class="wh-title">Your sound,<br><em>wrapped.</em></h1>
+                    <p class="wh-sub" id="wrapped-persona-desc">A live snapshot of the Hindi melodies, artists, and eras you keep coming back to.</p>
+                    <button type="button" class="btn btn-primary" id="wrapped-share-btn">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        <span>Create Story Card</span>
+                    </button>
+                </div>
+
+                <!-- Top Artist Spotlight Circle in Hero -->
+                <div class="wh-artist-spot" id="wh-artist-spot">
+                    <div class="wh-spot-ring">
+                        <img id="wh-spot-img" class="hidden" alt="">
+                        <span id="wh-spot-initials">AS</span>
+                    </div>
+                    <span class="wh-spot-label">#1 ARTIST</span>
+                    <strong id="wh-spot-name">Arijit Singh</strong>
+                </div>
+            </div>
+
+            <!-- 4 Colour-Coded Poster Stat Cards -->
+            <div class="wrapped-stats-grid" id="wrapped-stats-grid"></div>
+
+            <!-- Top Artists Podium (Pinterest-inspired #1 #2 #3!) -->
+            <div class="wrapped-podium-panel">
+                <div class="wp-head">
+                    <div>
+                        <span class="kicker">Most Played Voices</span>
+                        <h2>Top Artists</h2>
+                    </div>
+                    <span class="wp-hint" id="wrapped-total-badge">Live Stats</span>
+                </div>
+                <div class="wp-podium" id="wrapped-top-artists"></div>
+            </div>
+
+            <!-- Vibrant Charts Row -->
+            <div class="wrapped-charts-grid">
+                <div class="detail-panel wrapped-chart-card">
+                    <span class="kicker">Mood DNA</span>
+                    <h3>Emotional Spectrum</h3>
+                    <div id="wrapped-mood-bars" class="breakdown-bars wrapped-bars"></div>
+                </div>
+                <div class="detail-panel wrapped-chart-card">
+                    <span class="kicker">Last 7 Days</span>
+                    <h3>Listening Pulse</h3>
+                    <div id="wrapped-week-chart" class="week-chart wrapped-week"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 6: MY PLAYLIST! (Interactive Vinyl Mixtape Studio)
+             ===================================================== -->
+        <section id="view-playlists" class="view-section" aria-label="My Playlist — Vinyl Mixtape Studio">
+            <!-- Top Studio Spread: Vinyl Mixtape Poster (Left) + Bold Track Strips (Right) -->
+            <div class="mp-spread" id="mp-spread">
+                <!-- Left: Dynamic Active Mixtape Vinyl Stage -->
+                <div class="mp-stage-col">
+                    <div class="mp-title-bar">
+                        <span class="kicker">Vinyl Mixtape Studio</span>
+                        <h1 class="mp-headline">MY <em>PLAYLIST!</em></h1>
+                    </div>
+
+                    <div class="mp-deck-card" id="mp-deck-card" style="--mp-accent: #e37b92; --mp-bg: #4d192a;">
+                        <div class="mp-vinyl-disc" aria-hidden="true">
+                            <div class="mp-vinyl-grooves"></div>
+                            <div class="mp-vinyl-gloss"></div>
+                            <div class="mp-vinyl-label" id="mp-deck-label">DHUN</div>
+                        </div>
+
+                        <div class="mp-sleeve">
+                            <img id="mp-deck-img" class="hidden" alt="">
+                            <span class="mp-sleeve-tag" id="mp-deck-tag">SMART MIXTAPE</span>
+                            <span class="mp-sleeve-name" id="mp-deck-name">Late Night Arijit</span>
+                        </div>
+
+                        <div class="mp-deck-meta">
+                            <p id="mp-deck-desc">Quiet velvet ballads for after midnight.</p>
+                            <span id="mp-deck-count">8 tracks</span>
+                        </div>
+
+                        <div class="mp-deck-actions">
+                            <button type="button" class="btn btn-primary btn-sm" id="mp-play-btn">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Play Mix</span>
+                            </button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="mp-shuffle-btn">
+                                <i class="fa-solid fa-shuffle"></i>
+                                <span>Shuffle</span>
+                            </button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="mp-share-btn" title="Create shareable card">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Playful Create Mixtape Bar with Colour Swatch Picker -->
+                    <form class="mp-create-card" id="create-playlist-form">
+                        <div class="mp-create-top">
+                            <input type="text" id="new-playlist-name" placeholder="Create a new mixtape..." aria-label="New mixtape name" required>
+                            <button type="submit" class="mp-add-btn" aria-label="Create mixtape">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="mp-color-row">
+                            <span>Tape colour:</span>
+                            <div class="mp-swatches" id="mp-color-swatches" role="radiogroup" aria-label="Mixtape colour">
+                                <button type="button" class="mp-swatch active" data-pl-color="#e37b92" style="background:#e37b92;" aria-label="Rose"></button>
+                                <button type="button" class="mp-swatch" data-pl-color="#e8b64c" style="background:#e8b64c;" aria-label="Gold"></button>
+                                <button type="button" class="mp-swatch" data-pl-color="#5cb0cf" style="background:#5cb0cf;" aria-label="Blue"></button>
+                                <button type="button" class="mp-swatch" data-pl-color="#62be9d" style="background:#62be9d;" aria-label="Sage"></button>
+                                <button type="button" class="mp-swatch" data-pl-color="#eb7d4c" style="background:#eb7d4c;" aria-label="Copper"></button>
+                                <button type="button" class="mp-swatch" data-pl-color="#d46cb8" style="background:#d46cb8;" aria-label="Plum"></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Active Mixtape Track Strips ("MY PLAYLIST!" Pinterest vibe!) -->
+                <div class="mp-tracks-col">
+                    <div class="mp-tracks-head">
+                        <span class="kicker" id="mp-tracks-kicker">Now Open</span>
+                        <h2 id="mp-tracks-heading">Late Night Arijit</h2>
+                    </div>
+                    <div id="mp-active-tracks" class="mp-strip-list"></div>
+                </div>
+            </div>
+
+            <!-- Vinyl Sleeve Shelf: Smart Mixtapes + Your Custom Mixtapes + Liked Songs -->
+            <div class="mp-shelf-section">
+                <div class="block-head">
+                    <div>
+                        <span class="kicker">Pull a record to load</span>
+                        <h2>Vinyl Crate</h2>
+                    </div>
+                </div>
+                <div class="mp-crate-grid" id="mp-crate-grid"></div>
+            </div>
+
+            <!-- Full-Width Liked Songs (kept clean with quick clear) -->
+            <div class="liked-full-section">
+                <div class="liked-section-head">
+                    <div>
+                        <span class="kicker">Saved Hearts</span>
+                        <h2>Liked Songs <span class="col-count" id="liked-count-pill">0</span></h2>
+                    </div>
+                    <div class="liked-head-actions">
+                        <button type="button" class="btn btn-primary btn-sm" id="play-all-liked-btn">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Play All</span>
+                        </button>
+                        <button type="button" class="btn btn-ghost btn-sm" id="clear-liked-btn">Clear</button>
+                    </div>
+                </div>
+                <div id="liked-songs-list" class="track-list pill-playlist"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span class="footer-logo">Dhun</span>
+            <span class="sep">&middot;</span>
+            <span>Don't just listen. Feel the music.</span>
+            <span class="sep">&middot;</span>
+            <span>YouTube &middot; Spotify &middot; Apple Music</span>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         GLOBAL FLOATING MUSIC PLAYER
+         ========================================================= -->
+    <aside class="floating-player hidden" id="global-player" aria-label="Now playing">
+        <div class="fp-left">
+            <div class="fp-art" id="fp-art">
+                <img id="fp-art-img" class="hidden" alt="">
+                <i class="fa-solid fa-music" id="fp-art-icon"></i>
+            </div>
+            <div class="fp-meta">
+                <div class="fp-title" id="fp-title">Tum Hi Ho</div>
+                <div class="fp-artist" id="fp-artist">Arijit Singh</div>
+            </div>
+            <button type="button" class="fp-icon-btn" id="fp-like-btn" aria-label="Like current song">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+
+        <div class="fp-center">
+            <div class="fp-controls">
+                <button type="button" class="fp-icon-btn" id="fp-prev-btn" aria-label="Previous song">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button type="button" class="fp-play-btn" id="fp-play-btn" aria-label="Play or pause preview">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+                <button type="button" class="fp-icon-btn" id="fp-next-btn" aria-label="Next song">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+            </div>
+            <div class="fp-progress-row">
+                <span id="fp-time-cur">0:00</span>
+                <div class="fp-progress-track waveform-track" id="fp-progress-track">
+                    <div class="fp-progress-fill" id="fp-progress-fill"></div>
+                </div>
+                <span id="fp-time-dur">0:30</span>
+            </div>
+            <span class="fp-status" id="fp-status"></span>
+        </div>
+
+        <div class="fp-right">
+            <a href="#" target="_blank" rel="noopener noreferrer" id="fp-yt-link" class="fp-ext" title="Full song on YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" id="fp-sp-link" class="fp-ext" title="Open on Spotify">
+                <i class="fa-brands fa-spotify"></i>
+            </a>
+            <button type="button" class="fp-icon-btn" id="fp-close-btn" aria-label="Close player">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- =========================================================
+         MODALS: More Like This / Share Card / Playlist Picker / Add Song
+         ========================================================= -->
+    <div class="modal-backdrop hidden" id="modal-similar" role="dialog" aria-modal="true" aria-labelledby="similar-modal-title">
+        <div class="modal-card modal-wide">
+            <div class="modal-head">
+                <div>
+                    <span class="kicker">Cosine Similarity Engine</span>
+                    <h2 id="similar-modal-title">More Like This</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-similar" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="similar-song-list" class="track-list"></div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modal-share" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div>
+                    <span class="kicker">Share Your Vibe</span>
+                    <h2 id="share-modal-title">Story Card</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-share" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="share-preview-wrap">
+                <canvas id="share-canvas" width="540" height="820"></canvas>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" id="download-share-btn">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download PNG</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="copy-share-text-btn">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copy Text</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modal-playlist-pick" role="dialog" aria-modal="true" aria-labelledby="pick-modal-title">
+        <div class="modal-card modal-narrow">
+            <div class="modal-head">
+                <div>
+                    <span class="kicker">Save to Playlist</span>
+                    <h2 id="pick-modal-title">Add Song</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-playlist-pick" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="playlist-picker-list" class="picker-list"></div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modal-add-song" role="dialog" aria-modal="true" aria-labelledby="add-song-title">
+        <div class="modal-card modal-narrow">
+            <div class="modal-head">
+                <div>
+                    <span class="kicker">Expand Catalogue</span>
+                    <h2 id="add-song-title">Add Hindi Song</h2>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="modal-add-song" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="add-song-form" class="form-stack">
+                <input type="text" name="title" placeholder="Song title (e.g., Tera Yaar Hoon Main)" required>
+                <input type="text" name="artist" placeholder="Singer / Artist (e.g., Arijit Singh)" required>
+                <input type="text" name="movie" placeholder="Movie / Album">
+                <div class="form-row-2">
+                    <select name="vibe" aria-label="Mood category">
+                        {% for key, meta in vibe_meta.items() %}
+                        <option value="{{ key }}">{{ meta.label }}</option>
+                        {% endfor %}
+                    </select>
+                    <input type="number" name="year" placeholder="Year" min="1950" max="2030" value="2023">
+                </div>
+                <input type="text" name="tag" placeholder="Tag (e.g., Soft Love, Monsoon)">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add &amp; Index Song</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap Data -->
+    <script>
+        window.DHUN_DATA = {
+            questions: {{ questions|tojson }},
+            vibeMeta: {{ vibe_meta|tojson }},
+            eraLabels: {{ era_labels|tojson }},
+            decadeMeta: {{ decade_meta|tojson }},
+            songsByVibe: {{ songs_by_vibe|tojson }}
+        };
+    </script>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

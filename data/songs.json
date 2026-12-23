@@ -1,27 +1,1970 @@
 {
+  "romantic": [
+    {
+      "title": "Tum Hi Ho",
+      "artist": "Arijit Singh",
+      "movie": "Aashiqui 2",
+      "year": 2013,
+      "era": "modern",
+      "tag": "Eternal Love",
+      "note": "Deep, breathless devotion made for late-night headphones.",
+      "gradient": [
+        "#5a1d2e",
+        "#b5495b"
+      ]
+    },
+    {
+      "title": "Apna Bana Le",
+      "artist": "Arijit Singh",
+      "movie": "Bhediya",
+      "year": 2022,
+      "era": "modern",
+      "tag": "Warm & Tender",
+      "note": "Gentle acoustic warmth that feels like holding someone close.",
+      "gradient": [
+        "#4a2335",
+        "#c46d5e"
+      ]
+    },
+    {
+      "title": "Raataan Lambiyan",
+      "artist": "Jubin Nautiyal, Asees Kaur",
+      "movie": "Shershaah",
+      "year": 2021,
+      "era": "modern",
+      "tag": "Sweet Romance",
+      "note": "Soft longing wrapped in a dreamy, effortless duet.",
+      "gradient": [
+        "#3d1e3d",
+        "#9d4e7a"
+      ]
+    },
+    {
+      "title": "Kesariya",
+      "artist": "Arijit Singh",
+      "movie": "Brahmāstra",
+      "year": 2022,
+      "era": "modern",
+      "tag": "Golden Love",
+      "note": "Sun-drenched, joyful affection with timeless warmth.",
+      "gradient": [
+        "#6b2c1a",
+        "#d47b3a"
+      ]
+    },
+    {
+      "title": "Ve Kamleya",
+      "artist": "Arijit Singh, Shreya Ghoshal",
+      "movie": "Rocky Aur Rani Kii Prem Kahaani",
+      "year": 2023,
+      "era": "modern",
+      "tag": "Soulful Duet",
+      "note": "Rich strings and tender yearning for quiet evenings.",
+      "gradient": [
+        "#3c1f2e",
+        "#94465a"
+      ]
+    },
+    {
+      "title": "Chaleya",
+      "artist": "Arijit Singh, Shilpa Rao",
+      "movie": "Jawan",
+      "year": 2023,
+      "era": "modern",
+      "tag": "Breezy Love",
+      "note": "Playful, sunlit romance that glides effortlessly.",
+      "gradient": [
+        "#59203a",
+        "#d46a7e"
+      ]
+    },
+    {
+      "title": "Shayad",
+      "artist": "Arijit Singh",
+      "movie": "Love Aaj Kal",
+      "year": 2020,
+      "era": "modern",
+      "tag": "First Love",
+      "note": "Shy, hopeful butterflies captured in a melody.",
+      "gradient": [
+        "#2d2542",
+        "#8e5ea2"
+      ]
+    },
+    {
+      "title": "Tera Ban Jaunga",
+      "artist": "Akhil Sachdeva, Tulsi Kumar",
+      "movie": "Kabir Singh",
+      "year": 2019,
+      "era": "modern",
+      "tag": "Heartfelt Promise",
+      "note": "A soothing vow of staying through every season.",
+      "gradient": [
+        "#4d1f2d",
+        "#c06068"
+      ]
+    },
+    {
+      "title": "Pee Loon",
+      "artist": "Mohit Chauhan",
+      "movie": "Once Upon a Time in Mumbaai",
+      "year": 2010,
+      "era": "modern",
+      "tag": "Intimate Glow",
+      "note": "Silky, romantic warmth with an unforgettable hook.",
+      "gradient": [
+        "#4f241c",
+        "#b86b43"
+      ]
+    },
+    {
+      "title": "Agar Tum Saath Ho",
+      "artist": "Alka Yagnik, Arijit Singh",
+      "movie": "Tamasha",
+      "year": 2015,
+      "era": "modern",
+      "tag": "Deep Emotion",
+      "note": "Vulnerable, aching tenderness in two iconic voices.",
+      "gradient": [
+        "#2f1d30",
+        "#8c3b55"
+      ]
+    },
+    {
+      "title": "Tujhe Dekha To",
+      "artist": "Kumar Sanu, Lata Mangeshkar",
+      "movie": "Dilwale Dulhania Le Jayenge",
+      "year": 1995,
+      "era": "classic",
+      "tag": "90s Icon",
+      "note": "The ultimate mustard-fields Bollywood love anthem.",
+      "gradient": [
+        "#593b13",
+        "#c9973e"
+      ]
+    },
+    {
+      "title": "Pehla Nasha",
+      "artist": "Udit Narayan, Sadhana Sargam",
+      "movie": "Jo Jeeta Wohi Sikandar",
+      "year": 1992,
+      "era": "classic",
+      "tag": "Nostalgic Magic",
+      "note": "Slow-motion innocence and floating heartbeats.",
+      "gradient": [
+        "#47223a",
+        "#b86182"
+      ]
+    },
+    {
+      "title": "Tum Se Hi",
+      "artist": "Mohit Chauhan",
+      "movie": "Jab We Met",
+      "year": 2007,
+      "era": "classic",
+      "tag": "2000s Gem",
+      "note": "Effortless comfort — falling in love without even trying.",
+      "gradient": [
+        "#2c2f45",
+        "#8a6d9c"
+      ]
+    },
+    {
+      "title": "Tera Hone Laga Hoon",
+      "artist": "Atif Aslam, Alisha Chinai",
+      "movie": "Ajab Prem Ki Ghazab Kahani",
+      "year": 2009,
+      "era": "classic",
+      "tag": "Dreamy Pop",
+      "note": "Sparkling warmth and smiling-at-your-phone energy.",
+      "gradient": [
+        "#3a1e3e",
+        "#ba5c8b"
+      ]
+    },
+    {
+      "title": "Khuda Jaane",
+      "artist": "KK, Shilpa Rao",
+      "movie": "Bachna Ae Haseeno",
+      "year": 2008,
+      "era": "classic",
+      "tag": "Destination Love",
+      "note": "Lush, cinematic romance built for open highways.",
+      "gradient": [
+        "#1f3047",
+        "#7e6896"
+      ]
+    },
+    {
+      "title": "Chand Sifarish",
+      "artist": "Shaan, Kailash Kher",
+      "movie": "Fanaa",
+      "year": 2006,
+      "era": "classic",
+      "tag": "Charming Classic",
+      "note": "Poetry, rhythm, and effortless old-school flirting.",
+      "gradient": [
+        "#202b40",
+        "#5d7ba6"
+      ]
+    },
+    {
+      "title": "Tere Bina",
+      "artist": "A.R. Rahman, Chinmayi",
+      "movie": "Guru",
+      "year": 2007,
+      "era": "classic",
+      "tag": "Sufi Romance",
+      "note": "Timeless Rahman magic dripping with pure devotion.",
+      "gradient": [
+        "#402719",
+        "#a36c41"
+      ]
+    },
+    {
+      "title": "Do Dil Mil Rahe Hain",
+      "artist": "Kumar Sanu",
+      "movie": "Pardes",
+      "year": 1997,
+      "era": "classic",
+      "tag": "Whispered Love",
+      "note": "Quiet, secret affection from Bollywood's golden 90s.",
+      "gradient": [
+        "#3d1d24",
+        "#9e4853"
+      ]
+    },
+    {
+      "title": "Lag Ja Gale",
+      "artist": "Lata Mangeshkar",
+      "movie": "Woh Kaun Thi?",
+      "year": 1964,
+      "era": "evergreen",
+      "tag": "Immortal Classic",
+      "note": "Hauntingly delicate love that never fades with time.",
+      "gradient": [
+        "#2c2233",
+        "#7d5b7a"
+      ]
+    },
+    {
+      "title": "Pal Pal Dil Ke Paas",
+      "artist": "Kishore Kumar",
+      "movie": "Blackmail",
+      "year": 1973,
+      "era": "evergreen",
+      "tag": "Golden Era",
+      "note": "Warm, honest romance wrapped in Kishore's velvet voice.",
+      "gradient": [
+        "#3d2a1b",
+        "#a67b4d"
+      ]
+    },
+    {
+      "title": "Chura Liya Hai Tumne",
+      "artist": "Asha Bhosle, Mohammed Rafi",
+      "movie": "Yaadon Ki Baaraat",
+      "year": 1973,
+      "era": "evergreen",
+      "tag": "Retro Charm",
+      "note": "Iconic guitar intro and effortless vintage allure.",
+      "gradient": [
+        "#451f2b",
+        "#b05e6a"
+      ]
+    },
+    {
+      "title": "Tere Bina Zindagi Se",
+      "artist": "Lata Mangeshkar, Kishore Kumar",
+      "movie": "Aandhi",
+      "year": 1975,
+      "era": "evergreen",
+      "tag": "Poetic Duet",
+      "note": "Gulzar's timeless poetry set to aching warmth.",
+      "gradient": [
+        "#2a2430",
+        "#7c677f"
+      ]
+    },
+    {
+      "title": "Baharon Phool Barsao",
+      "artist": "Mohammed Rafi",
+      "movie": "Suraj",
+      "year": 1966,
+      "era": "evergreen",
+      "tag": "Grand Romance",
+      "note": "Royal, poetic adoration at its grandest.",
+      "gradient": [
+        "#52271f",
+        "#bd6c4e"
+      ]
+    },
+    {
+      "title": "Kya Hua Tera Vada",
+      "artist": "Mohammed Rafi, Sushma Shrestha",
+      "movie": "Hum Kisise Kum Naheen",
+      "year": 1977,
+      "era": "evergreen",
+      "tag": "Vintage Gold",
+      "note": "Bittersweet promise carried by iconic acoustic strums.",
+      "gradient": [
+        "#33221c",
+        "#8f654a"
+      ]
+    },
+    {
+      "title": "Zara Sa",
+      "artist": "KK",
+      "movie": "Jannat",
+      "year": 2008,
+      "era": "classic",
+      "tag": "KK Classic",
+      "note": "Effortless 2000s yearning in KK unforgettable voice.",
+      "gradient": [
+        "#3d1d33",
+        "#b85c7e"
+      ]
+    },
+    {
+      "title": "Tu Hi Meri Shab Hai",
+      "artist": "KK",
+      "movie": "Gangster",
+      "year": 2006,
+      "era": "classic",
+      "tag": "Late Night Love",
+      "note": "Intimate, velvet romance built for quiet nights.",
+      "gradient": [
+        "#2d1d38",
+        "#8c52a3"
+      ]
+    },
+    {
+      "title": "Dil Ibaadat",
+      "artist": "KK",
+      "movie": "Tum Mile",
+      "year": 2009,
+      "era": "classic",
+      "tag": "Pure Devotion",
+      "note": "Rain-kissed love that still hits straight in the chest.",
+      "gradient": [
+        "#1f2d47",
+        "#6c7ea8"
+      ]
+    },
+    {
+      "title": "Labon Ko",
+      "artist": "KK",
+      "movie": "Bhool Bhulaiyaa",
+      "year": 2007,
+      "era": "classic",
+      "tag": "Velvet Allure",
+      "note": "Smooth, hypnotic romance from the golden 2000s.",
+      "gradient": [
+        "#3d1e2b",
+        "#a85068"
+      ]
+    },
+    {
+      "title": "Teri Ore",
+      "artist": "Shreya Ghoshal, Rahat Fateh Ali Khan",
+      "movie": "Singh Is Kinng",
+      "year": 2008,
+      "era": "classic",
+      "tag": "Pure Grace",
+      "note": "Dreamy devotion carried by two timeless voices.",
+      "gradient": [
+        "#4d2638",
+        "#c77292"
+      ]
+    },
+    {
+      "title": "Sun Raha Hai (Female)",
+      "artist": "Shreya Ghoshal",
+      "movie": "Aashiqui 2",
+      "year": 2013,
+      "era": "modern",
+      "tag": "Aashiqui Soul",
+      "note": "Delicate heartbreak-turned-romance in Shreya purest tone.",
+      "gradient": [
+        "#381f38",
+        "#9e5c94"
+      ]
+    },
+    {
+      "title": "Barso Re",
+      "artist": "Shreya Ghoshal",
+      "movie": "Guru",
+      "year": 2007,
+      "era": "classic",
+      "tag": "Monsoon Joy",
+      "note": "Dancing barefoot in the first rain with a full heart.",
+      "gradient": [
+        "#1d3b38",
+        "#52a392"
+      ]
+    },
+    {
+      "title": "Deewani Mastani",
+      "artist": "Shreya Ghoshal",
+      "movie": "Bajirao Mastani",
+      "year": 2015,
+      "era": "modern",
+      "tag": "Royal Romance",
+      "note": "Grand, breathtaking love painted in gold and devotion.",
+      "gradient": [
+        "#59231f",
+        "#cf7b3e"
+      ]
+    },
+    {
+      "title": "Dil Diyan Gallan",
+      "artist": "Atif Aslam",
+      "movie": "Tiger Zinda Hai",
+      "year": 2017,
+      "era": "modern",
+      "tag": "Soft Love",
+      "note": "Gentle winter warmth and honest affection.",
+      "gradient": [
+        "#3b2436",
+        "#b86c94"
+      ]
+    },
+    {
+      "title": "Jeene Laga Hoon",
+      "artist": "Atif Aslam, Shreya Ghoshal",
+      "movie": "Ramaiya Vastavaiya",
+      "year": 2013,
+      "era": "modern",
+      "tag": "Sweet Duet",
+      "note": "Shy smiles and falling in love all over again.",
+      "gradient": [
+        "#4a2433",
+        "#cc7084"
+      ]
+    },
+    {
+      "title": "Pehli Nazar Mein",
+      "artist": "Atif Aslam",
+      "movie": "Race",
+      "year": 2008,
+      "era": "classic",
+      "tag": "First Sight",
+      "note": "Classic instant-crush sparkle from the late 2000s.",
+      "gradient": [
+        "#242f47",
+        "#6a82b5"
+      ]
+    },
+    {
+      "title": "Matargashti",
+      "artist": "Mohit Chauhan",
+      "movie": "Tamasha",
+      "year": 2015,
+      "era": "modern",
+      "tag": "Playful Love",
+      "note": "Wild, sunlit romance and carefree laughter.",
+      "gradient": [
+        "#592d1e",
+        "#d97a4a"
+      ]
+    },
+    {
+      "title": "Phir Se Ud Chala",
+      "artist": "Mohit Chauhan",
+      "movie": "Rockstar",
+      "year": 2011,
+      "era": "modern",
+      "tag": "Free Spirit",
+      "note": "Floating above the clouds when your heart feels full.",
+      "gradient": [
+        "#28354a",
+        "#7c93b8"
+      ]
+    },
+    {
+      "title": "Hamdard",
+      "artist": "Arijit Singh",
+      "movie": "Ek Villain",
+      "year": 2014,
+      "era": "modern",
+      "tag": "Gentle Healing",
+      "note": "Quiet tenderness that wraps around your heart.",
+      "gradient": [
+        "#2e1d36",
+        "#8d5ea3"
+      ]
+    },
+    {
+      "title": "Zaalima",
+      "artist": "Arijit Singh, Harshdeep Kaur",
+      "movie": "Raees",
+      "year": 2017,
+      "era": "modern",
+      "tag": "Sufi Spark",
+      "note": "Playful poetry and lush midnight romance.",
+      "gradient": [
+        "#4a261e",
+        "#c96f4a"
+      ]
+    },
+    {
+      "title": "O Mere Dil Ke Chain",
+      "artist": "Kishore Kumar",
+      "movie": "Mere Jeevan Saathi",
+      "year": 1972,
+      "era": "evergreen",
+      "tag": "70s Classic",
+      "note": "Effortless velvet charm from the master himself.",
+      "gradient": [
+        "#453118",
+        "#cc9647"
+      ]
+    },
+    {
+      "title": "Roop Tera Mastana",
+      "artist": "Kishore Kumar",
+      "movie": "Aradhana",
+      "year": 1969,
+      "era": "evergreen",
+      "tag": "Golden Desire",
+      "note": "Unforgettable saxophone and pure retro magic.",
+      "gradient": [
+        "#4f2a19",
+        "#c97842"
+      ]
+    },
+    {
+      "title": "Humein Tumse Pyaar Kitna",
+      "artist": "Kishore Kumar",
+      "movie": "Kudrat",
+      "year": 1981,
+      "era": "evergreen",
+      "tag": "Timeless Vow",
+      "note": "Simple, honest longing that crosses generations.",
+      "gradient": [
+        "#3b2a1c",
+        "#b5844e"
+      ]
+    },
+    {
+      "title": "Tere Liye",
+      "artist": "Lata Mangeshkar, Roop Kumar Rathod",
+      "movie": "Veer-Zaara",
+      "year": 2004,
+      "era": "classic",
+      "tag": "Epic Love",
+      "note": "A love story across borders told in pure melody.",
+      "gradient": [
+        "#4a242c",
+        "#bd6874"
+      ]
+    },
+    {
+      "title": "Hothon Se Chhu Lo Tum",
+      "artist": "Jagjit Singh",
+      "movie": "Prem Geet",
+      "year": 1981,
+      "era": "evergreen",
+      "tag": "Ghazal Love",
+      "note": "Silky, timeless tenderness made for dim lights.",
+      "gradient": [
+        "#382622",
+        "#a87660"
+      ]
+    }
+  ],
   "happy": [
-    "Happy - Pharrell Williams",
-    "On Top of the World - Imagine Dragons",
-    "Can't Stop the Feeling - Justin Timberlake"
+    {
+      "title": "Ilahi",
+      "artist": "Arijit Singh",
+      "movie": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "era": "modern",
+      "tag": "Wanderlust Joy",
+      "note": "Pure sunshine, backpacks, and open-road freedom.",
+      "gradient": [
+        "#5c3d12",
+        "#d49c3a"
+      ]
+    },
+    {
+      "title": "Love You Zindagi",
+      "artist": "Jasleen Royal",
+      "movie": "Dear Zindagi",
+      "year": 2016,
+      "era": "modern",
+      "tag": "Feel-Good",
+      "note": "A gentle reminder to enjoy life just as it is.",
+      "gradient": [
+        "#4f3c16",
+        "#c4a347"
+      ]
+    },
+    {
+      "title": "Sooraj Ki Baahon Mein",
+      "artist": "Dominique Cerejo, Clinton Cerejo",
+      "movie": "Zindagi Na Milegi Dobara",
+      "year": 2011,
+      "era": "modern",
+      "tag": "Morning Light",
+      "note": "Fresh breeze energy to kick off a great day.",
+      "gradient": [
+        "#5c3214",
+        "#d98236"
+      ]
+    },
+    {
+      "title": "Ude Dil Befikre",
+      "artist": "Benny Dayal",
+      "movie": "Befikre",
+      "year": 2016,
+      "era": "modern",
+      "tag": "Carefree Smile",
+      "note": "Upbeat, playful, and made for singing aloud.",
+      "gradient": [
+        "#5e2c1f",
+        "#d46a4a"
+      ]
+    },
+    {
+      "title": "Gallan Goodiyaan",
+      "artist": "Yashita Sharma, Manish Kumar Tipu",
+      "movie": "Dil Dhadakne Do",
+      "year": 2015,
+      "era": "modern",
+      "tag": "Family Vibe",
+      "note": "Instant laughter and celebratory energy.",
+      "gradient": [
+        "#573614",
+        "#cf8c30"
+      ]
+    },
+    {
+      "title": "Dil Chahta Hai",
+      "artist": "Shankar Mahadevan",
+      "movie": "Dil Chahta Hai",
+      "year": 2001,
+      "era": "classic",
+      "tag": "Best Friends",
+      "note": "Youthful freedom and timeless Goa-drive nostalgia.",
+      "gradient": [
+        "#1e3c45",
+        "#4c969c"
+      ]
+    },
+    {
+      "title": "Aaj Kal Zindagi",
+      "artist": "Shankar Mahadevan",
+      "movie": "Wake Up Sid",
+      "year": 2009,
+      "era": "classic",
+      "tag": "Fresh Start",
+      "note": "Bright, hopeful rhythm for happy new chapters.",
+      "gradient": [
+        "#4f3a15",
+        "#c99b3a"
+      ]
+    },
+    {
+      "title": "Yeh Ladka Hai Allah",
+      "artist": "Udit Narayan, Alka Yagnik",
+      "movie": "Kabhi Khushi Kabhie Gham",
+      "year": 2001,
+      "era": "classic",
+      "tag": "Festive Joy",
+      "note": "Warm smiles, color, and classic Bollywood charm.",
+      "gradient": [
+        "#592a1e",
+        "#c97442"
+      ]
+    },
+    {
+      "title": "Hum Tum",
+      "artist": "Babul Supriyo, Alka Yagnik",
+      "movie": "Hum Tum",
+      "year": 2004,
+      "era": "classic",
+      "tag": "Sweet Breeze",
+      "note": "Lighthearted melody that feels like a sunny afternoon.",
+      "gradient": [
+        "#2c3a4a",
+        "#6e91b8"
+      ]
+    },
+    {
+      "title": "Mere Sapno Ki Rani",
+      "artist": "Kishore Kumar",
+      "movie": "Aradhana",
+      "year": 1969,
+      "era": "evergreen",
+      "tag": "Joyful Classic",
+      "note": "Playful vintage cheer that never fails to lift the room.",
+      "gradient": [
+        "#523b18",
+        "#c29242"
+      ]
+    },
+    {
+      "title": "Ek Ladki Bheegi Bhaagi Si",
+      "artist": "Kishore Kumar",
+      "movie": "Chalti Ka Naam Gaadi",
+      "year": 1958,
+      "era": "evergreen",
+      "tag": "Retro Smile",
+      "note": "Witty, sparkling fun straight from the golden age.",
+      "gradient": [
+        "#3d2e1a",
+        "#a8834d"
+      ]
+    },
+    {
+      "title": "Aaj Kal Tere Mere Pyaar Ke Charche",
+      "artist": "Mohammed Rafi, Suman Kalyanpur",
+      "movie": "Brahmachari",
+      "year": 1968,
+      "era": "evergreen",
+      "tag": "Cheerful Retro",
+      "note": "Bouncy rhythm and unmistakable vintage joy.",
+      "gradient": [
+        "#592e1a",
+        "#c9773c"
+      ]
+    },
+    {
+      "title": "Tera Ban Jaunga (Reprise)",
+      "artist": "Tulsi Kumar, Akhil Sachdeva",
+      "movie": "Kabir Singh",
+      "year": 2019,
+      "era": "modern",
+      "tag": "Warm Smile",
+      "note": "Cozy sunshine wrapped in soft acoustic strums.",
+      "gradient": [
+        "#573e16",
+        "#d9a443"
+      ]
+    },
+    {
+      "title": "Sajda",
+      "artist": "Rahat Fateh Ali Khan, Shankar Mahadevan",
+      "movie": "My Name Is Khan",
+      "year": 2010,
+      "era": "modern",
+      "tag": "Pure Bliss",
+      "note": "Soaring joy and spiritual warmth.",
+      "gradient": [
+        "#4d3318",
+        "#cf8d3c"
+      ]
+    }
   ],
-  "sad": [
-    "Fix You - Coldplay",
-    "Let Her Go - Passenger",
-    "Someone Like You - Adele"
+  "heartbreak": [
+    {
+      "title": "Channa Mereya",
+      "artist": "Arijit Singh",
+      "movie": "Ae Dil Hai Mushkil",
+      "year": 2016,
+      "era": "modern",
+      "tag": "Unspoken Goodbye",
+      "note": "Heartfelt grace when loving someone means letting go.",
+      "gradient": [
+        "#1c253d",
+        "#4f628e"
+      ]
+    },
+    {
+      "title": "Tujhe Kitna Chahne Lage",
+      "artist": "Arijit Singh",
+      "movie": "Kabir Singh",
+      "year": 2019,
+      "era": "modern",
+      "tag": "Quiet Ache",
+      "note": "Raw, lingering longing wrapped in a slow piano ballad.",
+      "gradient": [
+        "#1a2236",
+        "#465980"
+      ]
+    },
+    {
+      "title": "Hamari Adhuri Kahani",
+      "artist": "Arijit Singh",
+      "movie": "Hamari Adhuri Kahani",
+      "year": 2015,
+      "era": "modern",
+      "tag": "Incomplete Love",
+      "note": "Deep emotional stillness for rainy evenings.",
+      "gradient": [
+        "#20233a",
+        "#5c5482"
+      ]
+    },
+    {
+      "title": "Phir Le Aaya Dil",
+      "artist": "Arijit Singh",
+      "movie": "Barfi!",
+      "year": 2012,
+      "era": "modern",
+      "tag": "Soulful Ghazal",
+      "note": "Velvet nostalgia for memories that stay close.",
+      "gradient": [
+        "#212838",
+        "#586b82"
+      ]
+    },
+    {
+      "title": "Hawayein",
+      "artist": "Arijit Singh",
+      "movie": "Jab Harry Met Sejal",
+      "year": 2017,
+      "era": "modern",
+      "tag": "Missing Someone",
+      "note": "Soft wind-like yearning that calms a heavy heart.",
+      "gradient": [
+        "#1d2b3b",
+        "#4e758f"
+      ]
+    },
+    {
+      "title": "Bekhayali",
+      "artist": "Sachet Tandon",
+      "movie": "Kabir Singh",
+      "year": 2019,
+      "era": "modern",
+      "tag": "Intense Feeling",
+      "note": "Powerful, cathartic release for late-night thoughts.",
+      "gradient": [
+        "#241f36",
+        "#5e4c80"
+      ]
+    },
+    {
+      "title": "Tadap Tadap Ke",
+      "artist": "KK",
+      "movie": "Hum Dil De Chuke Sanam",
+      "year": 1999,
+      "era": "classic",
+      "tag": "90s Anthem",
+      "note": "KK's soaring, unforgettable outcry of love and loss.",
+      "gradient": [
+        "#1c2038",
+        "#4d5685"
+      ]
+    },
+    {
+      "title": "Tu Jaane Na",
+      "artist": "Atif Aslam",
+      "movie": "Ajab Prem Ki Ghazab Kahani",
+      "year": 2009,
+      "era": "classic",
+      "tag": "Silent Love",
+      "note": "Everything you wanted to say, turned into melody.",
+      "gradient": [
+        "#1b263b",
+        "#4a6585"
+      ]
+    },
+    {
+      "title": "Beete Lamhein",
+      "artist": "KK",
+      "movie": "The Train",
+      "year": 2007,
+      "era": "classic",
+      "tag": "Nostalgic Ache",
+      "note": "Looking back at old photos with a quiet smile.",
+      "gradient": [
+        "#212438",
+        "#585f85"
+      ]
+    },
+    {
+      "title": "Abhi Mujh Mein Kahin",
+      "artist": "Sonu Nigam",
+      "movie": "Agneepath",
+      "year": 2012,
+      "era": "classic",
+      "tag": "Healing Tear",
+      "note": "Tender, cathartic beauty that leaves you lighter.",
+      "gradient": [
+        "#1c2a3a",
+        "#52708c"
+      ]
+    },
+    {
+      "title": "Chingari Koi Bhadke",
+      "artist": "Kishore Kumar",
+      "movie": "Amar Prem",
+      "year": 1972,
+      "era": "evergreen",
+      "tag": "Timeless Pain",
+      "note": "Kishore Kumar's most deeply moving reflection.",
+      "gradient": [
+        "#1f2433",
+        "#4e5c78"
+      ]
+    },
+    {
+      "title": "Kahin Door Jab Din Dhal Jaye",
+      "artist": "Mukesh",
+      "movie": "Anand",
+      "year": 1971,
+      "era": "evergreen",
+      "tag": "Evening Solitude",
+      "note": "Soft dusk melancholy wrapped in pure poetry.",
+      "gradient": [
+        "#242636",
+        "#5c5d7d"
+      ]
+    },
+    {
+      "title": "Ajeeb Dastan Hai Yeh",
+      "artist": "Lata Mangeshkar",
+      "movie": "Dil Apna Aur Preet Parai",
+      "year": 1960,
+      "era": "evergreen",
+      "tag": "Classic Soul",
+      "note": "Bittersweet storytelling from a bygone era.",
+      "gradient": [
+        "#252036",
+        "#645685"
+      ]
+    },
+    {
+      "title": "Tujhe Bhula Diya",
+      "artist": "Mohit Chauhan, Shekhar Ravjiani, Shruti Pathak",
+      "movie": "Anjaana Anjaani",
+      "year": 2010,
+      "era": "modern",
+      "tag": "Moving On",
+      "note": "Walking forward with memories still tucked close.",
+      "gradient": [
+        "#1a253d",
+        "#5470a3"
+      ]
+    },
+    {
+      "title": "Aadat",
+      "artist": "Atif Aslam",
+      "movie": "Kalyug",
+      "year": 2005,
+      "era": "classic",
+      "tag": "Raw Longing",
+      "note": "Atif raw, unforgettable anthem of sleepless nights.",
+      "gradient": [
+        "#1a2033",
+        "#4b5a82"
+      ]
+    },
+    {
+      "title": "Kya Mujhe Pyaar Hai",
+      "artist": "KK",
+      "movie": "Woh Lamhe",
+      "year": 2006,
+      "era": "classic",
+      "tag": "KK Forever",
+      "note": "Confusion, butterflies, and ache in one iconic hook.",
+      "gradient": [
+        "#1f2940",
+        "#5b6f9c"
+      ]
+    },
+    {
+      "title": "Sunn Raha Hai",
+      "artist": "Ankit Tiwari",
+      "movie": "Aashiqui 2",
+      "year": 2013,
+      "era": "modern",
+      "tag": "Stormy Heart",
+      "note": "Heavy guitars and raw, unfiltered emotion.",
+      "gradient": [
+        "#1c1f33",
+        "#525885"
+      ]
+    },
+    {
+      "title": "Roke Na Ruke Naina",
+      "artist": "Arijit Singh",
+      "movie": "Badrinath Ki Dulhania",
+      "year": 2017,
+      "era": "modern",
+      "tag": "Quiet Tears",
+      "note": "Delicate pain that softens into calm.",
+      "gradient": [
+        "#1e263b",
+        "#5d719c"
+      ]
+    }
   ],
-  "motivated": [
-    "Believer - Imagine Dragons",
-    "Hall of Fame - The Script",
-    "Stronger - Kanye West"
+  "sukoon": [
+    {
+      "title": "Kun Faya Kun",
+      "artist": "A.R. Rahman, Javed Ali, Mohit Chauhan",
+      "movie": "Rockstar",
+      "year": 2011,
+      "era": "modern",
+      "tag": "Pure Peace",
+      "note": "Spiritual stillness that quiets every noisy thought.",
+      "gradient": [
+        "#123029",
+        "#3c8570"
+      ]
+    },
+    {
+      "title": "Iktara",
+      "artist": "Kavita Seth, Amitabh Bhattacharya",
+      "movie": "Wake Up Sid",
+      "year": 2009,
+      "era": "modern",
+      "tag": "Rainy Chai",
+      "note": "Warm, gentle reflection for slow evenings.",
+      "gradient": [
+        "#163331",
+        "#44877d"
+      ]
+    },
+    {
+      "title": "Kabira (Encore)",
+      "artist": "Harshdeep Kaur, Arijit Singh",
+      "movie": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "era": "modern",
+      "tag": "Acoustic Calm",
+      "note": "Soft folk serenity made for window-seat rides.",
+      "gradient": [
+        "#1b3329",
+        "#4f856b"
+      ]
+    },
+    {
+      "title": "Saibo",
+      "artist": "Shreya Ghoshal, Tochi Raina",
+      "movie": "Shor in the City",
+      "year": 2011,
+      "era": "modern",
+      "tag": "Tender Calm",
+      "note": "Whisper-soft sweetness for peaceful midnight hours.",
+      "gradient": [
+        "#182e33",
+        "#497982"
+      ]
+    },
+    {
+      "title": "Qaafirana",
+      "artist": "Arijit Singh, Nikhita Gandhi",
+      "movie": "Kedarnath",
+      "year": 2018,
+      "era": "modern",
+      "tag": "Mountain Air",
+      "note": "Cool mist, quiet hills, and serene harmony.",
+      "gradient": [
+        "#14332d",
+        "#418a7c"
+      ]
+    },
+    {
+      "title": "Kho Gaye Hum Kahan",
+      "artist": "Jasleen Royal, Prateek Kuhad",
+      "movie": "Baar Baar Dekho",
+      "year": 2016,
+      "era": "modern",
+      "tag": "Indie Chill",
+      "note": "Minimalist warmth for calm, dreamy stillness.",
+      "gradient": [
+        "#1c3033",
+        "#507c82"
+      ]
+    },
+    {
+      "title": "Maula Mere Maula",
+      "artist": "Roop Kumar Rathod",
+      "movie": "Anwar",
+      "year": 2007,
+      "era": "classic",
+      "tag": "Sufi Calm",
+      "note": "Soul-deep devotion floating on gentle strings.",
+      "gradient": [
+        "#152e27",
+        "#427d6a"
+      ]
+    },
+    {
+      "title": "O Re Piya",
+      "artist": "Rahat Fateh Ali Khan",
+      "movie": "Aaja Nachle",
+      "year": 2007,
+      "era": "classic",
+      "tag": "Silky Classical",
+      "note": "Flowing, poetic serenity with timeless grace.",
+      "gradient": [
+        "#1c3330",
+        "#4d857b"
+      ]
+    },
+    {
+      "title": "Rehna Tu",
+      "artist": "A.R. Rahman, Benny Dayal",
+      "movie": "Delhi-6",
+      "year": 2009,
+      "era": "classic",
+      "tag": "Soft Warmth",
+      "note": "Unconditional peace in a hushed, lush arrangement.",
+      "gradient": [
+        "#182e2b",
+        "#457d72"
+      ]
+    },
+    {
+      "title": "Yeh Raatein Yeh Mausam",
+      "artist": "Kishore Kumar, Asha Bhosle",
+      "movie": "Dilli Ka Thug",
+      "year": 1958,
+      "era": "evergreen",
+      "tag": "Breezy Night",
+      "note": "Effortless riverside charm under a starlit sky.",
+      "gradient": [
+        "#182b2e",
+        "#467075"
+      ]
+    },
+    {
+      "title": "Rimjhim Gire Sawan",
+      "artist": "Kishore Kumar",
+      "movie": "Manzil",
+      "year": 1979,
+      "era": "evergreen",
+      "tag": "Monsoon Peace",
+      "note": "Classic Mumbai rain captured in a soothing melody.",
+      "gradient": [
+        "#172d33",
+        "#497982"
+      ]
+    },
+    {
+      "title": "Tum Itna Jo Muskura Rahe Ho",
+      "artist": "Jagjit Singh",
+      "movie": "Arth",
+      "year": 1982,
+      "era": "evergreen",
+      "tag": "Ghazal Calm",
+      "note": "Unmatched velvet calm for quiet introspection.",
+      "gradient": [
+        "#1c2d29",
+        "#4f756a"
+      ]
+    },
+    {
+      "title": "Agar Tum Mil Jao",
+      "artist": "Shreya Ghoshal",
+      "movie": "Zeher",
+      "year": 2005,
+      "era": "classic",
+      "tag": "Quiet Stillness",
+      "note": "Gentle midnight peace in Shreya velvet voice.",
+      "gradient": [
+        "#142e2a",
+        "#448c80"
+      ]
+    },
+    {
+      "title": "Nadaan Parinde",
+      "artist": "A.R. Rahman, Mohit Chauhan",
+      "movie": "Rockstar",
+      "year": 2011,
+      "era": "modern",
+      "tag": "Soul Awakening",
+      "note": "Raw, breathtaking journey back home to yourself.",
+      "gradient": [
+        "#182c30",
+        "#4c8085"
+      ]
+    },
+    {
+      "title": "Afreen Afreen",
+      "artist": "Rahat Fateh Ali Khan, Momina Mustehsan",
+      "movie": "Coke Studio",
+      "year": 2016,
+      "era": "modern",
+      "tag": "Sufi Magic",
+      "note": "Pure timeless poetry and serene acoustic strings.",
+      "gradient": [
+        "#18332c",
+        "#4c8f7d"
+      ]
+    }
   ],
-  "calm": [
-    "Weightless - Marconi Union",
-    "Spiegel im Spiegel - Arvo Pärt",
-    "Strawberry Swing - Coldplay"
+  "josh": [
+    {
+      "title": "Zinda",
+      "artist": "Siddharth Mahadevan",
+      "movie": "Bhaag Milkha Bhaag",
+      "year": 2013,
+      "era": "modern",
+      "tag": "Pure Grit",
+      "note": "Unstoppable adrenaline for pushing past every limit.",
+      "gradient": [
+        "#542318",
+        "#c75d34"
+      ]
+    },
+    {
+      "title": "Kar Har Maidaan Fateh",
+      "artist": "Sukhwinder Singh, Shreya Ghoshal",
+      "movie": "Sanju",
+      "year": 2018,
+      "era": "modern",
+      "tag": "Rise Again",
+      "note": "Goosebump anthem for bouncing back stronger.",
+      "gradient": [
+        "#4f1f1a",
+        "#c4523b"
+      ]
+    },
+    {
+      "title": "Sultan",
+      "artist": "Sukhwinder Singh, Shadab Faridi",
+      "movie": "Sultan",
+      "year": 2016,
+      "era": "modern",
+      "tag": "Champion Mode",
+      "note": "Heavy drums and fearless confidence.",
+      "gradient": [
+        "#4d2514",
+        "#bd6831"
+      ]
+    },
+    {
+      "title": "Dangal",
+      "artist": "Daler Mehndi",
+      "movie": "Dangal",
+      "year": 2016,
+      "era": "modern",
+      "tag": "Workout Fire",
+      "note": "Raw determination built for intense sessions.",
+      "gradient": [
+        "#522015",
+        "#c25632"
+      ]
+    },
+    {
+      "title": "Challa (Main Lad Jaana)",
+      "artist": "Romy, Vivek Hariharan",
+      "movie": "Uri: The Surgical Strike",
+      "year": 2019,
+      "era": "modern",
+      "tag": "High Focus",
+      "note": "Sharp resolve and relentless forward drive.",
+      "gradient": [
+        "#3d2619",
+        "#a86238"
+      ]
+    },
+    {
+      "title": "Brothers Anthem",
+      "artist": "Vishal Dadlani",
+      "movie": "Brothers",
+      "year": 2015,
+      "era": "modern",
+      "tag": "All In",
+      "note": "Cinematic energy for big goals and late work sprints.",
+      "gradient": [
+        "#471e1a",
+        "#b84e3d"
+      ]
+    },
+    {
+      "title": "Lakshya",
+      "artist": "Shankar Mahadevan",
+      "movie": "Lakshya",
+      "year": 2004,
+      "era": "classic",
+      "tag": "Find Your Path",
+      "note": "Bollywood's gold-standard anthem for chasing purpose.",
+      "gradient": [
+        "#4a2415",
+        "#ba6334"
+      ]
+    },
+    {
+      "title": "Chak De! India",
+      "artist": "Sukhwinder Singh",
+      "movie": "Chak De! India",
+      "year": 2007,
+      "era": "classic",
+      "tag": "Team Spirit",
+      "note": "Instant pride, focus, and unstoppable momentum.",
+      "gradient": [
+        "#4d2614",
+        "#c46e2f"
+      ]
+    },
+    {
+      "title": "Aashayein",
+      "artist": "KK",
+      "movie": "Iqbal",
+      "year": 2005,
+      "era": "classic",
+      "tag": "Quiet Belief",
+      "note": "Hope that turns small dreams into real victories.",
+      "gradient": [
+        "#3d2817",
+        "#ab7035"
+      ]
+    },
+    {
+      "title": "Yun Hi Chala Chal",
+      "artist": "Udit Narayan, Kailash Kher",
+      "movie": "Swades",
+      "year": 2004,
+      "era": "classic",
+      "tag": "Keep Moving",
+      "note": "Warm motivation for taking the very next step.",
+      "gradient": [
+        "#4a2d14",
+        "#b87a33"
+      ]
+    },
+    {
+      "title": "Ruk Jaana Nahin",
+      "artist": "Kishore Kumar",
+      "movie": "Imtihan",
+      "year": 1974,
+      "era": "evergreen",
+      "tag": "Never Quit",
+      "note": "Timeless strength whenever the road feels steep.",
+      "gradient": [
+        "#422618",
+        "#a8643a"
+      ]
+    },
+    {
+      "title": "Zindagi Ki Yahi Reet Hai",
+      "artist": "Kishore Kumar",
+      "movie": "Mr. India",
+      "year": 1987,
+      "era": "evergreen",
+      "tag": "Keep Going",
+      "note": "Wise, uplifting courage from a classic master.",
+      "gradient": [
+        "#4a2e1a",
+        "#b3733e"
+      ]
+    }
   ],
-  "energetic": [
-    "Don't Stop Me Now - Queen",
-    "Levels - Avicii",
-    "Sandstorm - Darude"
+  "party": [
+    {
+      "title": "Badtameez Dil",
+      "artist": "Benny Dayal, Shefali Alvares",
+      "movie": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "era": "modern",
+      "tag": "Floor Filler",
+      "note": "Zero hesitation — instant Bollywood dance energy.",
+      "gradient": [
+        "#4f1b42",
+        "#c44d8a"
+      ]
+    },
+    {
+      "title": "Kala Chashma",
+      "artist": "Amar Arshi, Badshah, Neha Kakkar",
+      "movie": "Baar Baar Dekho",
+      "year": 2016,
+      "era": "modern",
+      "tag": "Full Swagger",
+      "note": "Heavy bass and non-stop crowd hype.",
+      "gradient": [
+        "#3f1847",
+        "#a84ca8"
+      ]
+    },
+    {
+      "title": "London Thumakda",
+      "artist": "Labh Janjua, Sonu Kakkar, Neha Kakkar",
+      "movie": "Queen",
+      "year": 2014,
+      "era": "modern",
+      "tag": "Shaadi Vibe",
+      "note": "Pure celebration and infectious Punjabi-Hindi beats.",
+      "gradient": [
+        "#541e3c",
+        "#cf5586"
+      ]
+    },
+    {
+      "title": "Ghungroo",
+      "artist": "Arijit Singh, Shilpa Rao",
+      "movie": "War",
+      "year": 2019,
+      "era": "modern",
+      "tag": "Groovy Beat",
+      "note": "Sleek, glossy disco rhythm for effortless moves.",
+      "gradient": [
+        "#3b1a4a",
+        "#9c4eb5"
+      ]
+    },
+    {
+      "title": "Balam Pichkari",
+      "artist": "Vishal Dadlani, Shalmali Kholgade",
+      "movie": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "era": "modern",
+      "tag": "Wild Color",
+      "note": "High-energy nostalgia built for singing with friends.",
+      "gradient": [
+        "#521a35",
+        "#cc4c79"
+      ]
+    },
+    {
+      "title": "Tauba Tauba",
+      "artist": "Karan Aujla",
+      "movie": "Bad Newz",
+      "year": 2024,
+      "era": "modern",
+      "tag": "Trending Groove",
+      "note": "Smooth, punchy bounce made to replay loud.",
+      "gradient": [
+        "#401a38",
+        "#b34d92"
+      ]
+    },
+    {
+      "title": "Chaiyya Chaiyya",
+      "artist": "Sukhwinder Singh, Sapna Awasthi",
+      "movie": "Dil Se..",
+      "year": 1998,
+      "era": "classic",
+      "tag": "All-Time Legend",
+      "note": "Electrifying Sufi-pop rhythm that owns every playlist.",
+      "gradient": [
+        "#4a1b34",
+        "#bf4978"
+      ]
+    },
+    {
+      "title": "Mauja Hi Mauja",
+      "artist": "Mika Singh",
+      "movie": "Jab We Met",
+      "year": 2007,
+      "era": "classic",
+      "tag": "Pure Hype",
+      "note": "Loud, joyful, hands-in-the-air Bollywood energy.",
+      "gradient": [
+        "#4d1c45",
+        "#b84ea0"
+      ]
+    },
+    {
+      "title": "Kajra Re",
+      "artist": "Alisha Chinai, Shankar Mahadevan",
+      "movie": "Bunty Aur Babli",
+      "year": 2005,
+      "era": "classic",
+      "tag": "Desi Classic",
+      "note": "Iconic hooks and playful dance-floor magic.",
+      "gradient": [
+        "#4f1d38",
+        "#c2517d"
+      ]
+    },
+    {
+      "title": "It's The Time To Disco",
+      "artist": "Vasundhara Das, KK, Shaan",
+      "movie": "Kal Ho Naa Ho",
+      "year": 2003,
+      "era": "classic",
+      "tag": "2000s Club",
+      "note": "Throwback grooves straight from the golden 2000s.",
+      "gradient": [
+        "#351d4a",
+        "#8a4db8"
+      ]
+    },
+    {
+      "title": "Bachna Ae Haseeno",
+      "artist": "Kishore Kumar",
+      "movie": "Hum Kisise Kum Naheen",
+      "year": 1977,
+      "era": "evergreen",
+      "tag": "Retro Disco",
+      "note": "RD Burman brass and timeless swagger.",
+      "gradient": [
+        "#471c3e",
+        "#b04d8c"
+      ]
+    },
+    {
+      "title": "O Haseena Zulfonwali",
+      "artist": "Mohammed Rafi, Asha Bhosle",
+      "movie": "Teesri Manzil",
+      "year": 1966,
+      "era": "evergreen",
+      "tag": "Vintage Groove",
+      "note": "High-voltage retro rock-n-roll from the 60s.",
+      "gradient": [
+        "#4a1e38",
+        "#ba5081"
+      ]
+    },
+    {
+      "title": "Desi Girl",
+      "artist": "Sunidhi Chauhan, Vishal Dadlani, Shankar Mahadevan",
+      "movie": "Dostana",
+      "year": 2008,
+      "era": "classic",
+      "tag": "Crazy Energy",
+      "note": "Pure swagger and instant crowd hype every single time.",
+      "gradient": [
+        "#4d1a3d",
+        "#d44fa0"
+      ]
+    },
+    {
+      "title": "Abhi Toh Party Shuru Hui Hai",
+      "artist": "Badshah, Aastha Gill",
+      "movie": "Khoobsurat",
+      "year": 2014,
+      "era": "modern",
+      "tag": "Afterparty",
+      "note": "When the night is just getting started.",
+      "gradient": [
+        "#3d1747",
+        "#b54ec7"
+      ]
+    },
+    {
+      "title": "Dilbar",
+      "artist": "Neha Kakkar, Dhvani Bhanushali",
+      "movie": "Satyameva Jayate",
+      "year": 2018,
+      "era": "modern",
+      "tag": "Bass Drop",
+      "note": "High-voltage Arabic-desi club banger.",
+      "gradient": [
+        "#4f1730",
+        "#d1477a"
+      ]
+    },
+    {
+      "title": "Nashe Si Chadh Gayi",
+      "artist": "Arijit Singh, Caralisa Monteiro",
+      "movie": "Befikre",
+      "year": 2016,
+      "era": "modern",
+      "tag": "Crazy Groove",
+      "note": "Catchy, electric bounce made for max volume.",
+      "gradient": [
+        "#3d1c4a",
+        "#a84ec2"
+      ]
+    },
+    {
+      "title": "Nagada Sang Dhol",
+      "artist": "Shreya Ghoshal, Osman Mir",
+      "movie": "Ram-Leela",
+      "year": 2013,
+      "era": "modern",
+      "tag": "Dhol Fire",
+      "note": "Explosive Garba drums and Shreya powerhouse vocals.",
+      "gradient": [
+        "#5c1c1e",
+        "#d9534f"
+      ]
+    }
+  ],
+  "victory": [
+    {
+      "title": "Kar Har Maidaan Fateh",
+      "artist": "Sukhwinder Singh, Shreya Ghoshal",
+      "movie": "Sanju",
+      "year": 2018,
+      "era": "modern",
+      "tag": "Victory Anthem",
+      "note": "Pure goosebumps when hard work turns into a win.",
+      "gradient": [
+        "#4d2218",
+        "#d97a38"
+      ]
+    },
+    {
+      "title": "Chak De! India",
+      "artist": "Sukhwinder Singh",
+      "movie": "Chak De! India",
+      "year": 2007,
+      "era": "classic",
+      "tag": "Champion Win",
+      "note": "The ultimate celebration of team victory and pride.",
+      "gradient": [
+        "#1d324f",
+        "#d99a38"
+      ]
+    },
+    {
+      "title": "Zinda",
+      "artist": "Siddharth Mahadevan",
+      "movie": "Bhaag Milkha Bhaag",
+      "year": 2013,
+      "era": "modern",
+      "tag": "Unstoppable",
+      "note": "Electric triumph for breakthroughs, wins, and milestones.",
+      "gradient": [
+        "#542318",
+        "#e06d38"
+      ]
+    },
+    {
+      "title": "Lakshya",
+      "artist": "Shankar Mahadevan",
+      "movie": "Lakshya",
+      "year": 2004,
+      "era": "classic",
+      "tag": "Achievement",
+      "note": "Chasing a goal until the moment it finally becomes yours.",
+      "gradient": [
+        "#3d2b15",
+        "#cf8f36"
+      ]
+    },
+    {
+      "title": "Sultan",
+      "artist": "Sukhwinder Singh, Shadab Faridi",
+      "movie": "Sultan",
+      "year": 2016,
+      "era": "modern",
+      "tag": "Winning Grit",
+      "note": "Standing tall after every round you fought through.",
+      "gradient": [
+        "#472115",
+        "#c76930"
+      ]
+    },
+    {
+      "title": "Badal Pe Paon Hain",
+      "artist": "Hema Sardesai",
+      "movie": "Chak De! India",
+      "year": 2007,
+      "era": "classic",
+      "tag": "Joyful Win",
+      "note": "Flying high right after winning something you worked for.",
+      "gradient": [
+        "#223a54",
+        "#5fa0cf"
+      ]
+    },
+    {
+      "title": "Aashayein",
+      "artist": "KK",
+      "movie": "Iqbal",
+      "year": 2005,
+      "era": "classic",
+      "tag": "Dream Realized",
+      "note": "Hope turning into applause and proud smiles.",
+      "gradient": [
+        "#382817",
+        "#c4863b"
+      ]
+    },
+    {
+      "title": "Dangal",
+      "artist": "Daler Mehndi",
+      "movie": "Dangal",
+      "year": 2016,
+      "era": "modern",
+      "tag": "Hackathon Fire",
+      "note": "Fearless energy for competitions, stages, and big victories.",
+      "gradient": [
+        "#4f1e14",
+        "#d45a35"
+      ]
+    },
+    {
+      "title": "Challa (Main Lad Jaana)",
+      "artist": "Romy, Vivek Hariharan",
+      "movie": "Uri: The Surgical Strike",
+      "year": 2019,
+      "era": "modern",
+      "tag": "Clutch Moment",
+      "note": "Sharp focus, teamwork, and finishing strong.",
+      "gradient": [
+        "#3a2518",
+        "#bd6c3a"
+      ]
+    },
+    {
+      "title": "Ruk Jaana Nahin",
+      "artist": "Kishore Kumar",
+      "movie": "Imtihan",
+      "year": 1974,
+      "era": "evergreen",
+      "tag": "Never Quit",
+      "note": "Classic strength for every journey to the podium.",
+      "gradient": [
+        "#402819",
+        "#b5743e"
+      ]
+    }
+  ],
+  "friendship": [
+    {
+      "title": "Tera Yaar Hoon Main",
+      "artist": "Arijit Singh",
+      "movie": "Sonu Ke Titu Ki Sweety",
+      "year": 2018,
+      "era": "modern",
+      "tag": "Best Friend",
+      "note": "Warm, loyal dosti for the friend who always shows up.",
+      "gradient": [
+        "#1d3b4d",
+        "#58a3c4"
+      ]
+    },
+    {
+      "title": "Yaaron Dosti",
+      "artist": "KK",
+      "movie": "Pal",
+      "year": 1999,
+      "era": "classic",
+      "tag": "Forever Friends",
+      "note": "KK timeless anthem for workshops, hostels, and lifelong memories.",
+      "gradient": [
+        "#20304f",
+        "#6b8bd1"
+      ]
+    },
+    {
+      "title": "Dil Chahta Hai",
+      "artist": "Shankar Mahadevan",
+      "movie": "Dil Chahta Hai",
+      "year": 2001,
+      "era": "classic",
+      "tag": "Squad Energy",
+      "note": "Best days, inside jokes, and unforgettable friends.",
+      "gradient": [
+        "#1a3c45",
+        "#4fa6a3"
+      ]
+    },
+    {
+      "title": "Give Me Some Sunshine",
+      "artist": "Suraj Jagan, Sharman Joshi",
+      "movie": "3 Idiots",
+      "year": 2009,
+      "era": "classic",
+      "tag": "College Life",
+      "note": "Late-night projects, workshops, laughs, and campus memories.",
+      "gradient": [
+        "#4a3714",
+        "#d9a43d"
+      ]
+    },
+    {
+      "title": "Atrangi Yaari",
+      "artist": "Amitabh Bachchan, Farhan Akhtar",
+      "movie": "Wazir",
+      "year": 2016,
+      "era": "modern",
+      "tag": "True Yaari",
+      "note": "Crazy, honest bond between friends through highs and lows.",
+      "gradient": [
+        "#243b45",
+        "#5a99ad"
+      ]
+    },
+    {
+      "title": "Yeh Dosti Hum Nahi Todenge",
+      "artist": "Kishore Kumar, Manna Dey",
+      "movie": "Sholay",
+      "year": 1975,
+      "era": "evergreen",
+      "tag": "Iconic Bond",
+      "note": "Bollywood most legendary friendship anthem ever made.",
+      "gradient": [
+        "#472d18",
+        "#c78942"
+      ]
+    },
+    {
+      "title": "Jaane Kyun",
+      "artist": "Vishal Dadlani",
+      "movie": "Dostana",
+      "year": 2008,
+      "era": "classic",
+      "tag": "Fun Crew",
+      "note": "Easy laughter and zero-filter fun with your favorite people.",
+      "gradient": [
+        "#273452",
+        "#6e8ec9"
+      ]
+    },
+    {
+      "title": "Khaabon Ke Parinday",
+      "artist": "Alyssa Mendonsa, Mohit Chauhan",
+      "movie": "Zindagi Na Milegi Dobara",
+      "year": 2011,
+      "era": "modern",
+      "tag": "Road Trip",
+      "note": "Open skies, workshops, adventures, and making memories together.",
+      "gradient": [
+        "#1f3d42",
+        "#5ea69f"
+      ]
+    },
+    {
+      "title": "Ilahi",
+      "artist": "Arijit Singh",
+      "movie": "Yeh Jawaani Hai Deewani",
+      "year": 2013,
+      "era": "modern",
+      "tag": "Memories",
+      "note": "Exploring the world and collecting moments with friends.",
+      "gradient": [
+        "#573b14",
+        "#d9a13b"
+      ]
+    },
+    {
+      "title": "Sooraj Ki Baahon Mein",
+      "artist": "Dominique Cerejo, Clinton Cerejo",
+      "movie": "Zindagi Na Milegi Dobara",
+      "year": 2011,
+      "era": "modern",
+      "tag": "Good Vibes",
+      "note": "Bright morning energy shared with your favorite crew.",
+      "gradient": [
+        "#543316",
+        "#de8b3c"
+      ]
+    }
+  ],
+  "family": [
+    {
+      "title": "Papa Meri Jaan",
+      "artist": "Sonu Nigam",
+      "movie": "Animal",
+      "year": 2023,
+      "era": "modern",
+      "tag": "Papa Love",
+      "note": "Deep pride, gratitude, and quiet love for your father.",
+      "gradient": [
+        "#3d261a",
+        "#c78652"
+      ]
+    },
+    {
+      "title": "Papa Kehte Hain",
+      "artist": "Udit Narayan",
+      "movie": "Qayamat Se Qayamat Tak",
+      "year": 1988,
+      "era": "evergreen",
+      "tag": "Papa Classic",
+      "note": "Timeless warmth about dreams and making papa proud.",
+      "gradient": [
+        "#453118",
+        "#cca04d"
+      ]
+    },
+    {
+      "title": "Dilbaro",
+      "artist": "Harshdeep Kaur, Vibha Saraf",
+      "movie": "Raazi",
+      "year": 2018,
+      "era": "modern",
+      "tag": "Papa & Family",
+      "note": "Tender family blessings and heartfelt father-child bond.",
+      "gradient": [
+        "#3f252e",
+        "#b86c7d"
+      ]
+    },
+    {
+      "title": "Tujhe Sab Hai Pata (Maa)",
+      "artist": "Shankar Mahadevan",
+      "movie": "Taare Zameen Par",
+      "year": 2007,
+      "era": "classic",
+      "tag": "Maa Love",
+      "note": "Unconditional warmth and comfort only maa gives.",
+      "gradient": [
+        "#422a2a",
+        "#c47b7b"
+      ]
+    },
+    {
+      "title": "Luka Chuppi",
+      "artist": "Lata Mangeshkar, A.R. Rahman",
+      "movie": "Rang De Basanti",
+      "year": 2006,
+      "era": "classic",
+      "tag": "Maa Bond",
+      "note": "Pure emotion, home, and missing maa warm embrace.",
+      "gradient": [
+        "#2b2c40",
+        "#7c82ab"
+      ]
+    },
+    {
+      "title": "Phoolon Ka Taaron Ka",
+      "artist": "Kishore Kumar",
+      "movie": "Hare Rama Hare Krishna",
+      "year": 1971,
+      "era": "evergreen",
+      "tag": "Bhai Behen",
+      "note": "Sweetest sibling bond between brother and sister.",
+      "gradient": [
+        "#45341c",
+        "#d1a256"
+      ]
+    },
+    {
+      "title": "Behna Ne Bhai Ki Kalai Se",
+      "artist": "Suman Kalyanpur",
+      "movie": "Resham Ki Dori",
+      "year": 1974,
+      "era": "evergreen",
+      "tag": "Bhai Behen",
+      "note": "Timeless nostalgia of sibling love and childhood.",
+      "gradient": [
+        "#3e2833",
+        "#b87490"
+      ]
+    },
+    {
+      "title": "Dil Dhadakne Do",
+      "artist": "Priyanka Chopra, Farhan Akhtar",
+      "movie": "Dil Dhadakne Do",
+      "year": 2015,
+      "era": "modern",
+      "tag": "Family Fun",
+      "note": "Laughter, warmth, and imperfect lovely family moments.",
+      "gradient": [
+        "#1f3a47",
+        "#5ca0b5"
+      ]
+    },
+    {
+      "title": "Kabhi Khushi Kabhie Gham",
+      "artist": "Lata Mangeshkar",
+      "movie": "Kabhi Khushi Kabhie Gham",
+      "year": 2001,
+      "era": "classic",
+      "tag": "Ghar Family",
+      "note": "Iconic hymn of loving your family through every season.",
+      "gradient": [
+        "#4a2e19",
+        "#c98e49"
+      ]
+    },
+    {
+      "title": "Gallan Goodiyaan",
+      "artist": "Yashita Sharma, Manish Kumar Tipu",
+      "movie": "Dil Dhadakne Do",
+      "year": 2015,
+      "era": "modern",
+      "tag": "Family Dance",
+      "note": "Loud laughter and celebrating together with the whole family.",
+      "gradient": [
+        "#573614",
+        "#cf8c30"
+      ]
+    }
   ]
 }

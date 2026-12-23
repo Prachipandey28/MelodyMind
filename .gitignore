@@ -1,0 +1,21 @@
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & secrets
+.env
+*.env
+
+# IDE / OS / Build
+.DS_Store
+.vscode/
+.idea/
+.dist/
+
+# User-generated private letters & uploaded photos
+data/letters.json
+statics/uploads/
