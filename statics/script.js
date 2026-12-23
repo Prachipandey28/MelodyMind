@@ -2935,6 +2935,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="lac-actions">
                             <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">Open &rarr;</a>
                             <button type="button" data-copy-url="${escapeHtml(absUrl)}">Copy Link</button>
+                            <button type="button" class="lac-delete-btn" data-delete-letter="${escapeHtml(l.id)}" data-recipient="${escapeHtml(l.recipient)}" aria-label="Delete letter for ${escapeHtml(l.recipient)}">
+                                <i class="fa-regular fa-trash-can"></i> Delete
+                            </button>
                         </div>
                     </article>
                 `;
@@ -2945,6 +2948,31 @@ document.addEventListener("DOMContentLoaded", () => {
                         btn.textContent = "Copied!";
                         setTimeout(() => { btn.textContent = "Copy Link"; }, 1400);
                     });
+                });
+            });
+            grid.querySelectorAll("[data-delete-letter]").forEach(btn => {
+                btn.addEventListener("click", async () => {
+                    const id = btn.getAttribute("data-delete-letter") || "";
+                    const recipient = btn.getAttribute("data-recipient") || "this person";
+                    if (!id) return;
+                    if (!confirm(`Delete letter for ${recipient} and disable its shareable link?`)) return;
+                    btn.disabled = true;
+                    btn.textContent = "Deleting...";
+                    try {
+                        const res = await fetch(`/api/letters/${encodeURIComponent(id)}`, { method: "DELETE" });
+                        if (!res.ok) throw new Error("Delete failed");
+                        const genUrlInput = document.getElementById("generated-letter-url");
+                        if (genUrlInput && genUrlInput.value.includes(`/letter/${id}`)) {
+                            genUrlInput.value = "";
+                            document.getElementById("letter-result-box")?.classList.add("hidden");
+                        }
+                        await loadSavedLetters();
+                    } catch (err) {
+                        console.error(err);
+                        btn.disabled = false;
+                        btn.innerHTML = `<i class="fa-regular fa-trash-can"></i> Delete`;
+                        alert("Could not delete this letter. Please try again.");
+                    }
                 });
             });
         } catch (err) {

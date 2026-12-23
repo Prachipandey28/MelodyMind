@@ -860,6 +860,28 @@ def upload_letter_photo(letter_id):
     return jsonify(letter)
 
 
+@app.route('/api/letters/<letter_id>', methods=['DELETE'])
+def delete_letter(letter_id):
+    """Delete a sealed Musical Letter, its shareable link, and any uploaded photo."""
+    letters = load_letters()
+    if letter_id not in letters:
+        return jsonify({"error": "Letter not found."}), 404
+
+    safe_id = os.path.basename(letter_id)
+    if safe_id == letter_id:
+        for ext in ALLOWED_IMAGE_EXTS:
+            photo_path = os.path.join(LETTER_UPLOADS_DIR, f"{safe_id}{ext}")
+            if os.path.isfile(photo_path):
+                try:
+                    os.remove(photo_path)
+                except OSError:
+                    pass
+
+    del letters[letter_id]
+    save_letters(letters)
+    return jsonify({"deleted": True, "id": letter_id})
+
+
 @app.route('/letter/<letter_id>', methods=['GET'])
 def view_letter(letter_id):
     letters = load_letters()

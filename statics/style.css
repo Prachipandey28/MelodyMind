@@ -3103,6 +3103,7 @@ body[data-vibe="family"]     { --accent: #d49a6a; --accent-soft: #ebc29d; --acce
 
 .lac-actions {
     display: flex;
+    align-items: center;
     gap: 12px;
     margin-top: 6px;
     font-size: 0.76rem;
@@ -3116,6 +3117,26 @@ body[data-vibe="family"]     { --accent: #d49a6a; --accent-soft: #ebc29d; --acce
     color: var(--accent-soft);
     cursor: pointer;
     padding: 0;
+}
+
+.lac-actions .lac-delete-btn {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #f08ca0;
+    opacity: 0.85;
+    transition: opacity 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.lac-actions .lac-delete-btn:hover {
+    opacity: 1;
+    color: #ff6b8b;
+}
+
+.lac-actions .lac-delete-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 @media (max-width: 960px) {
