@@ -142,6 +142,20 @@ MelodyMind/
 
 ---
 
+## 🎧 Getting Started with Dhun
+
+1. Open the [Live Application](https://prachi28.pythonanywhere.com).
+2. Discover songs based on your mood, favorite artist, or era.
+3. Use voice search in Hindi, Hinglish, or English.
+4. Upload a photo to discover a matching Bollywood playlist.
+5. Create personalized mixtapes and musical love letters.
+6. Explore your listening insights with Dhun Wrapped.
+
+> Every mood has a melody. Find yours with Dhun. 🎵
+
+---
+
+
 ## 💻 Run Locally
 
 ```bash
