@@ -1770,66 +1770,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const h = Math.max(12, Math.round((d.count / maxDay) * 100));
             return `<div class="week-col ${d.isToday ? "is-today" : ""}"><span class="week-count-tip">${d.count || ""}</span><div class="week-bar" style="height:${d.count ? h : 8}%"></div><span class="week-label">${escapeHtml(d.label)}</span></div>`;
         }).join("");
-
-        renderWrappedLetters();
-    }
-
-    async function renderWrappedLetters() {
-        const grid = document.getElementById("wrapped-letters-grid");
-        const countEl = document.getElementById("wrapped-letter-count");
-        if (!grid) return;
-        try {
-            const res = await fetch("/api/letters");
-            const data = await res.json();
-            const items = data.letters || [];
-            if (countEl) countEl.textContent = String(items.length);
-
-            if (items.length === 0) {
-                grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="fa-regular fa-envelope"></i><p>No letters yet — create a Musical Letter for someone special and attach a photo.</p></div>`;
-                return;
-            }
-
-            grid.innerHTML = "";
-            items.forEach(l => {
-                const card = document.createElement("article");
-                card.className = "wl-card";
-                card.style.setProperty("--wl-accent", l.accent || "#e37b92");
-                const fileId = `wl-file-${l.id}`;
-                card.innerHTML = `
-                    <div class="wl-meta">
-                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-                            <span style="font-size:0.66rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:${escapeHtml(l.accent || "#e37b92")};">${escapeHtml(l.occasion_label)}</span>
-                            <span style="font-size:0.7rem;color:var(--text-3);">${escapeHtml(l.created_at)}</span>
-                        </div>
-                        <h4>For ${escapeHtml(l.recipient)}</h4>
-                        <p>${(l.songs || []).length} songs attached${l.photo_url ? " &middot; Photo saved privately" : ""}</p>
-                    </div>
-                    <div class="wl-links">
-                        <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">Open Letter &rarr;</a>
-                        <label style="cursor:pointer;color:var(--text-2);font-size:0.72rem;font-weight:500;">
-                            <input type="file" id="${escapeHtml(fileId)}" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden>
-                            <i class="fa-solid fa-camera"></i> ${l.photo_url ? "Change Photo" : "Add Photo"}
-                        </label>
-                    </div>
-                `;
-                const fileInput = card.querySelector("input[type='file']");
-                fileInput?.addEventListener("change", async () => {
-                    const f = fileInput.files?.[0];
-                    if (!f) return;
-                    const fd = new FormData();
-                    fd.append("photo", f, f.name);
-                    try {
-                        const up = await fetch(`/api/letters/${encodeURIComponent(l.id)}/photo`, { method: "POST", body: fd });
-                        if (up.ok) renderWrappedLetters();
-                    } catch (err) {
-                        console.error(err);
-                    }
-                });
-                grid.appendChild(card);
-            });
-        } catch (err) {
-            console.error(err);
-        }
     }
 
     document.getElementById("wrapped-new-letter-btn")?.addEventListener("click", () => {
